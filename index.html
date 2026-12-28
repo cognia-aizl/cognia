@@ -2378,7 +2378,7 @@ html[data-kaishui-theme="dark"] #featureTheme{background:#292929!important;color
 #account,#messageCenterButton,#voice,#clear{background:#f1f2f4!important;color:#111216!important;-webkit-text-fill-color:#111216!important;border-color:#d8dbe0!important}
 #account{border:1px solid #f1f2f4!important;font-weight:700!important}
 .foot{color:#92969e!important;letter-spacing:1.4px!important}
-#kaishuiSnowCanvas,#kaishuiNewYearCanvas{display:none!important}
+#kaishuiNewYearCanvas{display:none!important}
 
 /* Exact user-approved COGNIA artwork: preserve the source image without filters or cropping. */
 .brand .logo,#log .kaishui-home-mark,.welcome-mark{object-fit:contain!important;object-position:center!important;filter:none!important;-webkit-filter:none!important;mix-blend-mode:normal!important;background:#000!important;border-radius:0!important;}
@@ -2548,6 +2548,37 @@ html:not(.cognia-christmas-active) .kaishui-christmas-mark-wrap>.kaishui-santa-h
   if(active){
     const wrap=document.querySelector('#kaishui-christmas-lights');
     if(wrap){wrap.style.setProperty('display','block','important');wrap.style.setProperty('visibility','visible','important');}
+  }
+})();
+</script>
+
+
+<style id="cognia-restore-original-christmas-lights-and-snow">
+/* Restore the original snowfall and Christmas garland during the Christmas window. */
+html.cognia-christmas-active #kaishuiSnowCanvas.kaishui-snow-active{
+  display:block!important;visibility:visible!important;opacity:1!important;
+}
+html.cognia-christmas-active #kaishui-christmas-lights{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  position:fixed!important;top:0!important;left:0!important;width:100vw!important;
+  height:56px!important;z-index:10020!important;pointer-events:none!important;
+}
+html.cognia-christmas-active #kaishui-christmas-lights svg{
+  display:block!important;visibility:visible!important;width:100%!important;height:56px!important;
+}
+</style>
+<script id="cognia-restore-seasonal-effects">
+(function(){
+  const now=Date.now();
+  const start=Date.parse('2026-12-24T00:00:00+08:00');
+  const end=Date.parse('2026-12-31T00:00:00+08:00');
+  const active=now>=start&&now<end;
+  document.documentElement.classList.toggle('cognia-christmas-active',active);
+  const lights=document.getElementById('kaishui-christmas-lights');
+  if(lights&&active){
+    lights.style.setProperty('display','block','important');
+    lights.style.setProperty('visibility','visible','important');
+    lights.style.setProperty('opacity','1','important');
   }
 })();
 </script>
