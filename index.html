@@ -2464,11 +2464,14 @@ html body #log .kaishui-home-prompt.kaishui-newyear-greeting::before,
 html body #log .kaishui-home-prompt.kaishui-newyear-greeting::after{
   content:none!important;
 }
+/* Lanterns are anchored to the page header, not the viewport edge. */
+html body header{position:relative!important;overflow:visible!important}
 #cognia-newyear-garland{
-  position:fixed!important;display:block!important;visibility:visible!important;left:0!important;top:0!important;width:100%!important;height:118px!important;z-index:10010!important;
-  pointer-events:none!important;overflow:visible!important;opacity:1!important;
+  position:absolute!important;display:block!important;visibility:visible!important;
+  left:0!important;top:0!important;width:100%!important;height:88px!important;
+  z-index:10010!important;pointer-events:none!important;overflow:visible!important;opacity:1!important;
 }
-#cognia-newyear-garland svg{display:block!important;visibility:visible!important;width:100%!important;height:118px!important;overflow:visible!important;}
+#cognia-newyear-garland svg{display:block!important;visibility:visible!important;width:100%!important;height:88px!important;overflow:visible!important;}
 #cognia-newyear-garland .lantern-sway{transform-box:fill-box;transform-origin:50% 0%;animation:cogniaLanternSway 5.5s ease-in-out infinite}
 #cognia-newyear-garland .lantern:nth-of-type(2){animation-delay:-1.8s}
 #cognia-newyear-garland .lantern:nth-of-type(3){animation-delay:-3.4s}
@@ -2504,7 +2507,8 @@ html body #log .kaishui-home-prompt.kaishui-newyear-greeting::after{
       path('M0 45 V61 M0 50 Q-5 55 -4 61 M0 50 Q5 55 4 61','none','#c69a4d',1.5);
       place.appendChild(g);svg.appendChild(place);
     });
-    wrap.appendChild(svg);(document.body||document.documentElement).appendChild(wrap);
+    wrap.appendChild(svg);const host=document.querySelector('body > .app > header')||document.querySelector('body > header')||document.body||document.documentElement;
+    host.appendChild(wrap);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addLanterns,{once:true});else addLanterns();
 })();
