@@ -772,6 +772,31 @@ html,body,button,input,textarea,select{
   font-weight:400!important;
   letter-spacing:0!important;
 }
+<style id="cognia-plus-action-menu">
+.plus-action-menu{
+  position:fixed;z-index:1200;left:14px;
+  bottom:calc(env(safe-area-inset-bottom) + 105px);
+  width:min(260px,calc(100vw - 28px));
+  padding:8px;border:1px solid rgba(255,255,255,.18);
+  border-radius:18px;background:rgba(28,29,32,.97);
+  box-shadow:0 14px 38px rgba(0,0,0,.28);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+}
+.plus-action-menu[hidden]{display:none!important}
+.plus-action-menu button{
+  display:flex;width:100%;align-items:center;gap:12px;
+  padding:11px 10px;border:0;border-radius:12px;
+  background:transparent;color:#f5f6f8;text-align:left;
+}
+.plus-action-menu button:active{background:rgba(255,255,255,.1)}
+.plus-action-menu button>span:first-child{
+  display:grid;place-items:center;width:34px;height:34px;flex:none;
+  border-radius:11px;background:#3a3c42;color:#fff;font-size:19px;
+}
+.plus-action-menu strong{display:block;font-size:14px;font-weight:650}
+.plus-action-menu small{display:block;margin-top:3px;color:#aeb1b8;font-size:11px}
+#toolGenerateImage,#toolCamera{display:none!important}
+</style>
 </style>
 <style id="kaishui-composer-fix">
 /* Keep the plus button visible while the input is focused */
@@ -1130,7 +1155,13 @@ header #account,header #clear{flex:1 1 0!important;min-width:0!important}
 <header><button class="site-menu-button" id="siteMenuButton" type="button" aria-label="打开页面菜单" aria-expanded="false"><span></span><span></span><span></span></button><div class="head-actions"><button class="iconbtn" id="account" type="button">登录</button><button class="iconbtn" id="clear" type="button">新对话</button></div><nav class="site-menu" id="siteMenu" aria-label="页面导航" hidden><a href="pages/profile.html"><span>◉</span><span>个人中心</span></a><a href="pages/settings.html"><span>⚙</span><span>设置</span></a><a href="pages/about.html"><span>ⓘ</span><span>关于我们</span></a><a href="pages/history.html"><span>☷</span><span>对话历史</span></a></nav></header>
 
 <div class="feature-backdrop" id="featurePanel" role="dialog" aria-modal="true" aria-labelledby="featureTitle"><section class="feature-card"><div class="feature-head"><h2 id="featureTitle">个人中心</h2><button class="feature-close" id="featureClose" type="button" aria-label="关闭" onclick="event.preventDefault();event.stopPropagation();const p=document.getElementById('featurePanel');p.classList.remove('show');p.style.setProperty('display','none','important');p.hidden=true;">×</button></div><div class="feature-tabs" hidden></div><div class="feature-content" id="featureContent"></div></section></div><main id="log" aria-live="polite"></main>
-<div id="attachmentPreview" class="attachment-preview" aria-live="polite"></div><div class="status" id="status">界面已就绪 · AI 服务尚未连接</div><div class="composer-tools" aria-label="聊天工具"><button type="button" id="toolGenerateImage"><span aria-hidden="true">▧</span> 生图</button><button type="button" id="toolCamera"><span aria-hidden="true">◎</span> 拍照</button><button type="button" id="toolVideo" aria-label="生成视频" onclick="const b=this;const old=b.innerHTML;b.textContent='此功能暂未开放';b.style.background='#171717';b.style.color='#fff';b.style.borderColor='#171717';clearTimeout(window.kaishuiVideoButtonTimer);window.kaishuiVideoButtonTimer=setTimeout(()=>{b.innerHTML=old;b.style.background='#fff';b.style.color='';b.style.borderColor='#dedede';},2600)"><span aria-hidden="true">▷</span> 生成视频</button></div><form id="form"><button class="attach" id="attach" type="button" aria-label="添加附件"><span aria-hidden="true">＋</span></button><button class="generate-btn" id="generateImage" type="button" style="display:none">生图</button><input id="imageInput" type="file" accept="image/*,.pdf,.docx,.txt"><input id="inp" type="text" placeholder="想说点什么…" maxlength="4000" autocomplete="off" aria-label="输入消息"><button class="send" id="send" type="submit" aria-label="发送消息"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg></button></form><div class="foot">COGNIA · THINK BEYOND.</div></div><div class="auth-backdrop" id="chatActionsPanel"><div class="auth-card chat-actions-card"><h2>对话管理</h2><p>选择要进行的操作。</p><div class="chat-actions-list"><button id="startNewChat" type="button">开始新对话</button><button id="deleteCurrentChat" type="button" class="danger-action">删除当前对话记录</button><button id="deleteAllChats" type="button" class="danger-action">删除全部聊天记录</button><button id="closeChatActions" type="button" class="secondary">取消</button></div><div class="auth-note" id="chatActionsNote"></div></div></div><div class="auth-backdrop" id="authPanel"><div class="auth-card"><h2>登录 COGNIA</h2><p>输入邮箱，我们会发送一次性验证码。</p><input id="authEmail" type="email" placeholder="你的邮箱地址" autocomplete="email"><input id="authCode" inputmode="numeric" autocomplete="one-time-code" placeholder="输入邮箱验证码" style="display:none"><div class="auth-actions"><button id="authSend" type="button">发送验证码</button><button id="authVerify" type="button" style="display:none">验证并登录</button><button class="secondary" id="authClose" type="button">关闭</button></div><div class="creator-login">
+<div id="attachmentPreview" class="attachment-preview" aria-live="polite"></div><div class="status" id="status">界面已就绪 · AI 服务尚未连接</div><div class="composer-tools" aria-label="聊天工具"><button type="button" id="toolGenerateImage" hidden><span aria-hidden="true">▧</span> 生图</button><button type="button" id="toolCamera" hidden><span aria-hidden="true">◎</span> 拍照</button><button type="button" id="toolVideo" aria-label="生成视频" onclick="const b=this;const old=b.innerHTML;b.textContent='此功能暂未开放';b.style.background='#171717';b.style.color='#fff';b.style.borderColor='#171717';clearTimeout(window.kaishuiVideoButtonTimer);window.kaishuiVideoButtonTimer=setTimeout(()=>{b.innerHTML=old;b.style.background='#fff';b.style.color='';b.style.borderColor='#dedede';},2600)"><span aria-hidden="true">▷</span> 生成视频</button></div><form id="form"><button class="attach" id="attach" type="button" aria-label="添加附件"><span aria-hidden="true">＋</span></button><button class="generate-btn" id="generateImage" type="button" style="display:none">生图</button><input id="imageInput" type="file" accept="image/*,.pdf,.docx,.txt"><input id="inp" type="text" placeholder="想说点什么…" maxlength="4000" autocomplete="off" aria-label="输入消息"><button class="send" id="send" type="submit" aria-label="发送消息"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg></button></form>
+<div id="plusActionMenu" class="plus-action-menu" hidden role="menu" aria-label="添加内容">
+  <button type="button" id="plusGenerateImage" role="menuitem"><span>▧</span><span><strong>生成图片</strong><small>输入描述创作图片</small></span></button>
+  <button type="button" id="plusTakePhoto" role="menuitem"><span>◎</span><span><strong>拍照</strong><small>打开相机拍摄并发送</small></span></button>
+  <button type="button" id="plusChooseFile" role="menuitem"><span>＋</span><span><strong>选择文件</strong><small>从相册或文件中添加</small></span></button>
+</div>
+<div class="foot">COGNIA · THINK BEYOND.</div></div><div class="auth-backdrop" id="chatActionsPanel"><div class="auth-card chat-actions-card"><h2>对话管理</h2><p>选择要进行的操作。</p><div class="chat-actions-list"><button id="startNewChat" type="button">开始新对话</button><button id="deleteCurrentChat" type="button" class="danger-action">删除当前对话记录</button><button id="deleteAllChats" type="button" class="danger-action">删除全部聊天记录</button><button id="closeChatActions" type="button" class="secondary">取消</button></div><div class="auth-note" id="chatActionsNote"></div></div></div><div class="auth-backdrop" id="authPanel"><div class="auth-card"><h2>登录 COGNIA</h2><p>输入邮箱，我们会发送一次性验证码。</p><input id="authEmail" type="email" placeholder="你的邮箱地址" autocomplete="email"><input id="authCode" inputmode="numeric" autocomplete="one-time-code" placeholder="输入邮箱验证码" style="display:none"><div class="auth-actions"><button id="authSend" type="button">发送验证码</button><button id="authVerify" type="button" style="display:none">验证并登录</button><button class="secondary" id="authClose" type="button">关闭</button></div><div class="creator-login">
   <div class="creator-title">创作者验证</div>
   <input id="creatorPassword" type="password" placeholder="输入创作者密码" autocomplete="current-password">
   <button id="creatorVerify" type="button">验证创作者身份</button>
@@ -1171,6 +1202,35 @@ inp.addEventListener('input',resizeComposerInput);
 inp.addEventListener('blur',()=>{setTimeout(()=>{if(!inp.value.trim()){composer.classList.remove('expanded');inp.style.height='44px';}},140);});
 inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();composer.requestSubmit();}});
 let speak=localStorage.getItem('kaishui_speak')==='true';let selectedImage=null;let selectedFile=null;const imageInput=document.getElementById('imageInput');const attachmentPreview=document.getElementById('attachmentPreview');document.getElementById('attach').onclick=()=>{imageInput.removeAttribute('capture');imageInput.accept='image/*,.pdf,.docx,.txt';imageInput.click();};
+const plusMenu=document.getElementById('plusActionMenu');
+const plusButton=document.getElementById('attach');
+plusButton.setAttribute('aria-haspopup','menu');
+plusButton.setAttribute('aria-expanded','false');
+plusButton.onclick=()=>{
+  const opening=plusMenu.hidden;
+  plusMenu.hidden=!opening;
+  plusButton.setAttribute('aria-expanded',String(opening));
+};
+document.getElementById('plusGenerateImage').onclick=()=>{
+  plusMenu.hidden=true;plusButton.setAttribute('aria-expanded','false');
+  document.getElementById('generateImage').click();
+};
+document.getElementById('plusTakePhoto').onclick=()=>{
+  plusMenu.hidden=true;plusButton.setAttribute('aria-expanded','false');
+  imageInput.accept='image/*';imageInput.setAttribute('capture','environment');imageInput.click();
+};
+document.getElementById('plusChooseFile').onclick=()=>{
+  plusMenu.hidden=true;plusButton.setAttribute('aria-expanded','false');
+  imageInput.removeAttribute('capture');imageInput.accept='image/*,.pdf,.docx,.txt';imageInput.click();
+};
+document.addEventListener('click',e=>{
+  if(!plusMenu.hidden&&!plusMenu.contains(e.target)&&!plusButton.contains(e.target)){
+    plusMenu.hidden=true;plusButton.setAttribute('aria-expanded','false');
+  }
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!plusMenu.hidden){plusMenu.hidden=true;plusButton.setAttribute('aria-expanded','false');}
+});
 document.getElementById('toolGenerateImage').onclick=()=>document.getElementById('generateImage').click();
 
 document.getElementById('toolCamera').onclick=()=>{imageInput.accept='image/*';imageInput.setAttribute('capture','environment');imageInput.click();};
