@@ -1325,8 +1325,7 @@ function makeKaishuiLogoTransparent(mark,source){
   mark.src=source;
 }
 function getKaishuiHomePrompt(){
-  const prompts=['今天想聊点什么？','有什么想法，尽管说。'];
-  return prompts[Math.floor(Math.random()*prompts.length)];
+  return '今天想聊点什么？';
 }
 function renderKaishuiHome(){
   if(!log || log.querySelector('.bubble'))return;
@@ -1516,6 +1515,9 @@ inp.style.height='52px';
       home.append(mark,prompt);
       log.append(home);
     }
+    const visibleHome=log.querySelector('.kaishui-home');
+    const visiblePrompt=visibleHome&&visibleHome.querySelector('.kaishui-home-prompt');
+    if(visiblePrompt)visiblePrompt.textContent='今天想聊点什么？';
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',syncKaishuiWelcome,{once:true});
   else syncKaishuiWelcome();
