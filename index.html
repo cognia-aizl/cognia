@@ -1337,8 +1337,7 @@ function renderKaishuiHome(){
     const mark=document.createElement('img');
     mark.className='kaishui-home-mark';
     mark.alt='COGNIA';
-    const headerLogo=document.querySelector('header .logo');
-    if(headerLogo)makeKaishuiLogoTransparent(mark,headerLogo.currentSrc||headerLogo.src);
+    mark.src='./cognia-original-icon.jpg';
     const prompt=document.createElement('p');
     prompt.className='kaishui-home-prompt';
     const markWrap=document.createElement('div');markWrap.className='kaishui-christmas-mark-wrap';markWrap.append(mark);if(Date.now()>=Date.UTC(2026,11,24,16)&&Date.now()<Date.UTC(2026,11,29,16)){const hat=document.createElement('span');hat.className='kaishui-santa-hat';hat.setAttribute('aria-hidden','true');markWrap.append(hat);}home.append(markWrap,prompt);
