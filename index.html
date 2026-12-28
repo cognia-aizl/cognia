@@ -1046,6 +1046,32 @@ header{border-color:#292d33!important}
 }
 </style>
 
+
+<style id="cognia-hat-top-right-v3">
+/* Santa hat sits on the logo's upper-right corner, not across the center */
+.kaishui-christmas-mark-wrap{
+  position:relative!important;overflow:visible!important;
+}
+.kaishui-santa-hat{
+  top:-9px!important;right:-7px!important;
+  width:31px!important;height:27px!important;
+  transform:rotate(12deg)!important;
+  transform-origin:75% 90%!important;
+  z-index:5!important;
+}
+.kaishui-santa-hat:before{
+  left:7px!important;top:0!important;width:22px!important;height:21px!important;
+}
+.kaishui-santa-hat:after{
+  left:3px!important;bottom:2px!important;width:27px!important;height:7px!important;
+}
+@keyframes cogniaHatSettle{
+  0%{opacity:0;transform:translate(5px,-12px) rotate(2deg) scale(.9)}
+  70%{opacity:1;transform:translate(-1px,1px) rotate(14deg) scale(1.03)}
+  100%{opacity:1;transform:translate(0,0) rotate(12deg) scale(1)}
+}
+</style>
+
 </head><body>
 <div class="app">
 <header><button class="site-menu-button" id="siteMenuButton" type="button" aria-label="打开页面菜单" aria-expanded="false"><span></span><span></span><span></span></button><div class="head-actions"><button class="iconbtn" id="messageCenterButton" type="button" data-page="messages" onclick="openFeature('messages')">消息中心 <i id="announcementDot" class="announcement-dot" hidden></i></button><button class="iconbtn" id="account" type="button">登录</button><button class="iconbtn" id="voice" type="button">朗读：关</button><button class="iconbtn" id="clear" type="button">新对话</button></div><nav class="site-menu" id="siteMenu" aria-label="页面导航" hidden><a href="pages/profile.html"><span>◉</span><span>个人中心</span></a><a href="pages/settings.html"><span>⚙</span><span>设置</span></a><a href="pages/about.html"><span>ⓘ</span><span>关于我们</span></a><a href="pages/history.html"><span>☷</span><span>对话历史</span></a></nav></header>
