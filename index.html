@@ -1325,7 +1325,19 @@ function makeKaishuiLogoTransparent(mark,source){
   mark.src=source;
 }
 function getKaishuiHomePrompt(){
-  return '今天想聊点什么？';
+  const prompts=[
+    '今天想聊点什么？',
+    '有什么新想法？',
+    '今天有什么值得探索？',
+    '说说你正在思考的事。',
+    '有什么问题想一起解决？',
+    '灵感从哪里开始？',
+    '最近有什么新发现？',
+    '现在最想了解什么？',
+    '让我们从一个想法开始。',
+    '有什么事想分享？'
+  ];
+  return prompts[Math.floor(Math.random()*prompts.length)];
 }
 function renderKaishuiHome(){
   if(!log || log.querySelector('.bubble'))return;
