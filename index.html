@@ -1772,7 +1772,7 @@ if ("serviceWorker" in navigator) {
 </style>
 <script>
 (function(){
-  const startAt=0,endAt=0;
+  const startAt=0,endAt=Date.parse('2027-01-07T00:00:00+08:00');
   const canvas=document.getElementById('kaishuiSnowCanvas');
   if(!canvas)return;
   const ctx=canvas.getContext('2d',{alpha:true});
@@ -1992,6 +1992,41 @@ if ("serviceWorker" in navigator) {
 
 
 
+
+<script id="cognia-christmas-lights-init">
+(function(){
+  if(document.getElementById('kaishui-christmas-lights'))return;
+  const wrap=document.createElement('div');
+  wrap.id='kaishui-christmas-lights';
+  wrap.setAttribute('aria-hidden','true');
+  const ns='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(ns,'svg');
+  svg.setAttribute('viewBox','0 0 1000 56');
+  svg.setAttribute('preserveAspectRatio','none');
+  const wire=document.createElementNS(ns,'path');
+  wire.setAttribute('class','kai-garland-wire');
+  wire.setAttribute('d','M0 7 C150 47 250 47 375 25 S625 3 750 25 S900 47 1000 7');
+  svg.appendChild(wire);
+  const colors=['#f7d58a','#e9a5a0','#a8c8ad','#f4e5b5','#b9c8e8'];
+  for(let i=0;i<23;i++){
+    const x=22+i*43.5;
+    const y=7+40*Math.sin((x/1000)*Math.PI*2);
+    const socket=document.createElementNS(ns,'path');
+    socket.setAttribute('class','kai-garland-socket');
+    socket.setAttribute('d',`M${x} ${y-1} v5`);
+    svg.appendChild(socket);
+    const bulb=document.createElementNS(ns,'circle');
+    bulb.setAttribute('class','kai-garland-bulb');
+    bulb.setAttribute('cx',x);bulb.setAttribute('cy',y+7);
+    bulb.setAttribute('r',3.1+(i%3)*.35);
+    bulb.style.fill=colors[i%colors.length];
+    bulb.style.animationDelay=(i%7)*-.72+'s';
+    svg.appendChild(bulb);
+  }
+  wrap.appendChild(svg);
+  document.body.appendChild(wrap);
+})();
+</script>
 
 <style>
 
