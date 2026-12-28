@@ -1080,7 +1080,17 @@ header{border-color:#292d33!important}
   position:absolute!important;top:-13px!important;right:-12px!important;
   left:auto!important;bottom:auto!important;width:34px!important;height:29px!important;
   z-index:20!important;transform:rotate(24deg)!important;
-  transform-origin:78% 88%!important;animation:none!important;
+  transform-origin:78% 88%!important;
+  animation:cogniaHatDoubleBounce 1.15s cubic-bezier(.2,.8,.25,1) both!important;
+  will-change:transform,opacity;
+}
+@keyframes cogniaHatDoubleBounce{
+  0%{opacity:0;transform:translate(7px,-22px) rotate(8deg) scale(.86)}
+  42%{opacity:1;transform:translate(-1px,3px) rotate(29deg) scale(1.06)}
+  58%{transform:translate(0,-4px) rotate(20deg) scale(.99)}
+  72%{transform:translate(0,2px) rotate(26deg) scale(1.02)}
+  84%{transform:translate(0,-2px) rotate(22deg) scale(1)}
+  100%{opacity:1;transform:translate(0,0) rotate(24deg) scale(1)}
 }
 .kaishui-christmas-mark-wrap>.kaishui-santa-hat:before{
   left:7px!important;top:0!important;width:24px!important;height:23px!important;
