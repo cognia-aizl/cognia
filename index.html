@@ -2318,5 +2318,41 @@ html[data-kaishui-theme="dark"] #featureTheme{background:#292929!important;color
   header>.head-actions{order:2!important}
 }
 </style>
+
+<style id="cognia-last-mile-fixes">
+/* Remove the pale rectangle from the composer itself, including pseudo glass layers. */
+html body .app form#form,
+html body .app #form,
+html body .app #form::before,
+html body .app #form::after{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border-color:transparent!important;
+  outline:0!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+html body .app #form::before,
+html body .app #form::after{content:none!important;display:none!important}
+/* Keep the actual input field and buttons as their own separate controls. */
+html body .app #form #inp{
+  background:#242529!important;
+  border:1px solid #45474e!important;
+  box-shadow:none!important;
+}
+html body .app #form #attach{
+  background:#111214!important;border-color:transparent!important;box-shadow:none!important;
+}
+html body .app #form .send{
+  box-shadow:none!important;
+}
+/* Keep the seasonal hat's landing animation enabled. */
+@media(prefers-reduced-motion:reduce){
+  .kaishui-christmas-mark-wrap>.kaishui-santa-hat{animation:none!important}
+}
+</style>
+
 </body>
 </html>
