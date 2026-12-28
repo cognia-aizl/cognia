@@ -1072,6 +1072,23 @@ header{border-color:#292d33!important}
 }
 </style>
 
+
+<style id="cognia-hat-upper-right-final">
+/* Final placement: pin the Santa hat to the mark's upper-right corner. */
+.kaishui-christmas-mark-wrap{position:relative!important;overflow:visible!important;}
+.kaishui-christmas-mark-wrap>.kaishui-santa-hat{
+  position:absolute!important;top:-13px!important;right:-12px!important;
+  left:auto!important;bottom:auto!important;width:34px!important;height:29px!important;
+  z-index:20!important;transform:rotate(24deg)!important;
+  transform-origin:78% 88%!important;animation:none!important;
+}
+.kaishui-christmas-mark-wrap>.kaishui-santa-hat:before{
+  left:7px!important;top:0!important;width:24px!important;height:23px!important;
+}
+.kaishui-christmas-mark-wrap>.kaishui-santa-hat:after{
+  left:3px!important;bottom:2px!important;width:29px!important;height:7px!important;
+}
+</style>
 </head><body>
 <div class="app">
 <header><button class="site-menu-button" id="siteMenuButton" type="button" aria-label="打开页面菜单" aria-expanded="false"><span></span><span></span><span></span></button><div class="head-actions"><button class="iconbtn" id="messageCenterButton" type="button" data-page="messages" onclick="openFeature('messages')">消息中心 <i id="announcementDot" class="announcement-dot" hidden></i></button><button class="iconbtn" id="account" type="button">登录</button><button class="iconbtn" id="voice" type="button">朗读：关</button><button class="iconbtn" id="clear" type="button">新对话</button></div><nav class="site-menu" id="siteMenu" aria-label="页面导航" hidden><a href="pages/profile.html"><span>◉</span><span>个人中心</span></a><a href="pages/settings.html"><span>⚙</span><span>设置</span></a><a href="pages/about.html"><span>ⓘ</span><span>关于我们</span></a><a href="pages/history.html"><span>☷</span><span>对话历史</span></a></nav></header>
