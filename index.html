@@ -1353,7 +1353,7 @@ async function renderFeature(name){
   const load=async()=>{const note=document.getElementById('featureHistoryNote'),list=document.getElementById('featureHistoryList');list.replaceChildren();const {data:{session}}=await supabaseClient.auth.getSession();if(!session?.user){note.textContent='请先登录，再查看账号保存的对话。';return;}const {data,error}=await supabaseClient.from('chat_history').select('id,title,messages,updated_at').eq('user_id',session.user.id).order('updated_at',{ascending:false}).limit(50);if(error){note.textContent='读取失败：'+(error.message||'请稍后重试');return;}note.textContent=data?.length?'最近 '+data.length+' 条记录':'目前还没有保存的对话。';(data||[]).forEach(item=>{const row=document.createElement('div');row.className='feature-history-item';const title=document.createElement('strong');title.textContent=item.title||'新对话';const meta=document.createElement('small');meta.textContent=(item.updated_at?new Date(item.updated_at).toLocaleString('zh-CN'):'时间未知')+' · '+(Array.isArray(item.messages)?item.messages.length:0)+' 条消息';row.append(title,meta);list.append(row);});};document.getElementById('featureRefresh').onclick=load;await load();
  }
 }
-document.querySelectorAll('.pages-nav [data-page],.feature-tabs [data-page]').forEach(button=>button.addEventListener('click',()=>openFeature(button.dataset.page)));document.getElementById('messageCenterButton').onclick=function(event){event.preventDefault();event.stopPropagation();openFeature('messages');};
+document.querySelectorAll('.pages-nav [data-page],.feature-tabs [data-page]').forEach(button=>button.addEventListener('click',()=>openFeature(button.dataset.page)));
 function closeFeature(){featurePanel.classList.remove('show');featurePanel.style.display='none';featurePanel.hidden=true;}
 document.getElementById('featureClose').onclick=closeFeature;
 featurePanel.addEventListener('click',e=>{if(e.target===featurePanel)closeFeature();});
@@ -1552,7 +1552,7 @@ function renderKaishuiHome(){
     mark.onerror=()=>{mark.onerror=null;mark.src='https://raw.githubusercontent.com/kaishuizh/kaishuizs/main/cognia-original-icon.jpg';};
     const prompt=document.createElement('p');
     prompt.className='kaishui-home-prompt';
-    const markWrap=document.createElement('div');markWrap.className='kaishui-christmas-mark-wrap';markWrap.append(mark);{const hat=document.createElement('span');hat.className='kaishui-santa-hat';hat.setAttribute('aria-hidden','true');hat.style.setProperty('animation','none','important');markWrap.append(hat);requestAnimationFrame(()=>{requestAnimationFrame(()=>{if(typeof hat.animate==='function'){hat.animate([{opacity:0,transform:'translate(8px,-26px) rotate(7deg) scale(.82)'},{opacity:1,transform:'translate(-1px,5px) rotate(31deg) scale(1.1)',offset:.40},{transform:'translate(0,-7px) rotate(18deg) scale(.98)',offset:.57},{transform:'translate(0,4px) rotate(29deg) scale(1.04)',offset:.72},{transform:'translate(0,-3px) rotate(21deg) scale(1)',offset:.85},{opacity:1,transform:'translate(0,0) rotate(24deg) scale(1)'}],{duration:1800,easing:'cubic-bezier(.2,.8,.25,1)',fill:'both'});}else{hat.style.setProperty('animation','cogniaHatDoubleBounce 1.8s cubic-bezier(.2,.8,.25,1) both','important');}});});}home.append(markWrap,prompt);
+    const markWrap=document.createElement('div');markWrap.className='kaishui-christmas-mark-wrap';markWrap.append(mark);{const hat=document.createElement('span');hat.className='kaishui-santa-hat';hat.setAttribute('aria-hidden','true');markWrap.append(hat);}home.append(markWrap,prompt);
     log.append(home);
   }
   const homePrompt=home.querySelector('.kaishui-home-prompt');
@@ -2366,5 +2366,14 @@ html body .app #form .send{
 }
 </style>
 
+
+<style id="cognia-final-header-hat-overrides">
+header>.head-actions{display:flex!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;justify-content:flex-end!important;gap:9px!important}
+header>.head-actions>.iconbtn{display:inline-flex!important;flex:1 1 0!important;width:auto!important;min-width:0!important;height:42px!important;align-items:center!important;justify-content:center!important;padding:0 12px!important;white-space:nowrap!important;font-size:clamp(11px,3vw,13px)!important}
+header>.head-actions>#account,header>.head-actions>#clear{flex:1 1 0!important;min-width:0!important}
+@media(max-width:520px){header>.head-actions{gap:7px!important}header>.head-actions>.iconbtn{height:40px!important;padding:0 10px!important;font-size:12px!important}}
+.kaishui-christmas-mark-wrap>.kaishui-santa-hat{animation:cogniaHatDoubleBounce 1.8s cubic-bezier(.2,.8,.25,1) both!important}
+@keyframes cogniaHatDoubleBounce{0%{opacity:0;transform:translate(8px,-26px) rotate(7deg) scale(.82)}40%{opacity:1;transform:translate(-1px,5px) rotate(31deg) scale(1.1)}57%{transform:translate(0,-7px) rotate(18deg) scale(.98)}72%{transform:translate(0,4px) rotate(29deg) scale(1.04)}85%{transform:translate(0,-3px) rotate(21deg) scale(1)}100%{opacity:1;transform:translate(0,0) rotate(24deg) scale(1)}}
+</style>
 </body>
 </html>
