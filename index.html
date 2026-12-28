@@ -2465,14 +2465,15 @@ html body #log .kaishui-home-prompt.kaishui-newyear-greeting::after{
   content:none!important;
 }
 #cognia-newyear-garland{
-  position:fixed!important;display:block!important;visibility:visible!important;left:0!important;top:0!important;width:100%!important;height:56px!important;z-index:10010!important;
+  position:fixed!important;display:block!important;visibility:visible!important;left:0!important;top:0!important;width:100%!important;height:52px!important;z-index:10010!important;
   pointer-events:none!important;overflow:visible!important;opacity:1!important;
 }
-#cognia-newyear-garland svg{display:block!important;visibility:visible!important;width:100%!important;height:56px!important;overflow:visible!important;}
-#cognia-newyear-garland .wire{fill:none;stroke:#354038;stroke-width:1.15;stroke-linecap:round;opacity:.9}
-#cognia-newyear-garland .socket{fill:none;stroke:#4a4030;stroke-width:1.15;stroke-linecap:round}
-#cognia-newyear-garland .bulb{fill:#fff3d5;stroke:#d5b978;stroke-width:.55;filter:drop-shadow(0 0 2.4px rgba(255,225,166,.72));animation:cogniaChristmasGlow 5.8s ease-in-out infinite}
-@keyframes cogniaChristmasGlow{0%,88%,100%{opacity:.94}93%{opacity:.68}}
+#cognia-newyear-garland svg{display:block!important;visibility:visible!important;width:100%!important;height:52px!important;overflow:visible!important;}
+#cognia-newyear-garland .wire{fill:none;stroke:#35332e;stroke-width:1.45;stroke-linecap:round;opacity:.95}
+#cognia-newyear-garland .socket{fill:#555044;stroke:#35332e;stroke-width:.65}
+#cognia-newyear-garland .bulb{stroke:rgba(70,55,35,.55);stroke-width:.65;filter:drop-shadow(0 0 2px currentColor);animation:cogniaChristmasGlow 5.8s ease-in-out infinite}
+#cognia-newyear-garland .bulb-highlight{fill:rgba(255,255,255,.55);stroke:none}
+@keyframes cogniaChristmasGlow{0%,88%,100%{opacity:1}93%{opacity:.72}}
 @media(prefers-reduced-motion:reduce){#cognia-newyear-garland .bulb{animation:none!important}}
 </style>
 <script id="cognia-newyear-garland-script">
@@ -2483,27 +2484,32 @@ html body #log .kaishui-home-prompt.kaishui-newyear-greeting::after{
   wrap.setAttribute('aria-hidden','true');
   const ns='http://www.w3.org/2000/svg';
   const svg=document.createElementNS(ns,'svg');
-  svg.setAttribute('viewBox','0 0 1000 56');
+  svg.setAttribute('viewBox','0 0 1000 52');
   svg.setAttribute('preserveAspectRatio','none');
   const wire=document.createElementNS(ns,'path');
   wire.setAttribute('class','wire');
-  wire.setAttribute('d','M0 7 C150 47 250 47 375 25 S625 3 750 25 S900 47 1000 7');
+  wire.setAttribute('d','M0 5 C250 43 750 43 1000 5');
   svg.appendChild(wire);
-  const colors=['#f7d58a','#e9a5a0','#a8c8ad','#f4e5b5','#b9c8e8'];
-  for(let i=0;i<23;i++){
-    const x=22+i*43.5;
-    const y=7+40*Math.sin((x/1000)*Math.PI*2);
+  const colors=['#d94b42','#e8c76b','#8fae80','#e9d9a8','#91b7c9','#d7a65a'];
+  for(let i=0;i<25;i++){
+    const t=(i+.35)/24.7;
+    const x=18+i*40.2;
+    const y=5+38*t*(1-t)*4;
     const socket=document.createElementNS(ns,'path');
     socket.setAttribute('class','socket');
-    socket.setAttribute('d',`M${x} ${y-1} v5`);
+    socket.setAttribute('d',`M${x-2.3} ${y-1} h4.6 v3 h-4.6 z`);
     svg.appendChild(socket);
-    const bulb=document.createElementNS(ns,'circle');
+    const bulb=document.createElementNS(ns,'path');
     bulb.setAttribute('class','bulb');
-    bulb.setAttribute('cx',x);bulb.setAttribute('cy',y+7);
-    bulb.setAttribute('r',3.1+(i%3)*.35);
+    bulb.setAttribute('d',`M${x-2.7} ${y+1.5} Q${x-3.2} ${y+5} ${x-2.1} ${y+9.2} Q${x} ${y+14.5} ${x+2.1} ${y+9.2} Q${x+3.2} ${y+5} ${x+2.7} ${y+1.5} Z`);
     bulb.style.fill=colors[i%colors.length];
-    bulb.style.animationDelay=(i%7)*-.72+'s';
+    bulb.style.color=colors[i%colors.length];
+    bulb.style.animationDelay=(i%8)*-.58+'s';
     svg.appendChild(bulb);
+    const shine=document.createElementNS(ns,'path');
+    shine.setAttribute('class','bulb-highlight');
+    shine.setAttribute('d',`M${x-1.1} ${y+3} Q${x-1.7} ${y+6} ${x-.8} ${y+8}`);
+    svg.appendChild(shine);
   }
   wrap.appendChild(svg);
   document.body.appendChild(wrap);
