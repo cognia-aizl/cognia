@@ -1524,6 +1524,10 @@ function makeKaishuiLogoTransparent(mark,source){
   mark.src=source;
 }
 function getKaishuiHomePrompt(){
+  const testMode=new URLSearchParams(location.search).get('newyear-test')==='1';
+  const now=Date.now();
+  const officialMode=now>=Date.UTC(2026,11,31,16)&&now<Date.UTC(2027,0,6,16);
+  if(testMode||officialMode)return '新年快乐🎉';
   const prompts=[
     '今天想聊点什么？',
     '有什么新想法？',
@@ -1556,7 +1560,7 @@ function renderKaishuiHome(){
   }
   const homePrompt=home.querySelector('.kaishui-home-prompt');
   homePrompt.textContent=getKaishuiHomePrompt();
-  homePrompt.classList.remove('kaishui-newyear-greeting');
+  homePrompt.classList.toggle('kaishui-newyear-greeting',new URLSearchParams(location.search).get('newyear-test')==='1'||(Date.now()>=Date.UTC(2026,11,31,16)&&Date.now()<Date.UTC(2027,0,6,16)));
 }
 function resetChatView(message='新对话已开始'){
   conversation=[];currentChatId=null;log.replaceChildren();renderKaishuiHome();
@@ -1735,7 +1739,7 @@ inp.style.height='52px';
       const prompt=document.createElement('p');
       prompt.className='kaishui-home-prompt';
       prompt.textContent=getKaishuiHomePrompt();
-      prompt.classList.remove('kaishui-newyear-greeting');
+      prompt.classList.toggle('kaishui-newyear-greeting',new URLSearchParams(location.search).get('newyear-test')==='1'||(Date.now()>=Date.UTC(2026,11,31,16)&&Date.now()<Date.UTC(2027,0,6,16)));
       home.append(mark,prompt);
       log.append(home);
     }
@@ -1896,7 +1900,7 @@ if ("serviceWorker" in navigator) {
   let width=0,height=0,raf=0,running=false,lastBurst=0,nextBurst=900;
   let confetti=[],sparks=[],rockets=[];
   const palette=['#171717','#777777','#aaaaaa','#d6d6d6','#ffffff'];
-  function active(){const now=Date.now();return now>=startAt&&now<endAt&&!reduced;}
+  function active(){const now=Date.now();const testMode=new URLSearchParams(location.search).get('newyear-test')==='1';return (testMode||(now>=startAt&&now<endAt))&&!reduced;}
   function resize(){
     const dpr=Math.min(window.devicePixelRatio||1,1.5);
     width=window.innerWidth;height=window.innerHeight;
@@ -2444,5 +2448,17 @@ html body header>.site-menu:not([hidden])>a{
   margin:1px 0!important;
 }
 </style>
+
+<style id="cognia-newyear-preview-override">
+html.cognia-newyear-test #kaishuiNewYearCanvas{display:block!important}
+html.cognia-newyear-test #log .kaishui-home-prompt.kaishui-newyear-greeting{color:#e53935!important}
+</style>
+<script>
+(function(){
+  if(new URLSearchParams(location.search).get('newyear-test')==='1'){
+    document.documentElement.classList.add('cognia-newyear-test');
+  }
+})();
+</script>
 </body>
 </html>
