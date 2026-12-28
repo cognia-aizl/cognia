@@ -925,6 +925,70 @@ html,body,button,input,textarea,select{
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="COGNIA">
 <link rel="icon" type="image/svg+xml" href="https://cdn.jsdelivr.net/gh/kaishuizh/kaishuizs@main/cognia-original-icon.jpg"><link rel="apple-touch-icon" href="./cognia-original-icon.jpg">
+
+<style id="cognia-visual-refinement">
+/* COGNIA: quieter graphite-and-silver palette */
+:root{--black:#090a0c;--panel:#17191d;--panel2:#202329;--line:#30343b;--muted:#9a9fa8;--white:#f1f2f4}
+html,body{background:#090a0c!important;color:#f1f2f4!important}
+header{border-color:#292d33!important}
+#siteMenuButton,
+#account,#messageCenterButton,#voice,#clear{
+  background:linear-gradient(180deg,#24272c,#191b1f)!important;
+  color:#e7e9ed!important;-webkit-text-fill-color:#e7e9ed!important;
+  border:1px solid #3a3e46!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 2px 7px rgba(0,0,0,.22)!important;
+}
+#siteMenuButton:active,#account:active,#messageCenterButton:active,#voice:active,#clear:active{
+  background:#30343b!important;
+}
+#log .kaishui-home-mark{
+  width:76px!important;height:76px!important;
+  max-width:76px!important;max-height:76px!important;
+  margin:0 auto 18px!important;
+}
+#log .kaishui-home-prompt{font-size:20px!important;color:#eef0f3!important}
+#form{
+  background:transparent!important;border:0!important;border-color:transparent!important;
+  box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  padding:8px 0!important;border-radius:0!important;
+}
+#form #inp{
+  min-height:46px!important;height:46px!important;
+  border:1px solid rgba(210,216,226,.16)!important;
+  border-radius:22px!important;
+  background:#191b20!important;color:#f1f2f4!important;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.22)!important;
+}
+#form #inp:focus{
+  border-color:rgba(210,216,226,.34)!important;
+  background:#1d2025!important;
+  box-shadow:0 0 0 2px rgba(210,216,226,.055)!important;
+}
+#form #inp::placeholder{color:#858b95!important}
+#form .attach,#form .send{
+  min-width:46px!important;width:46px!important;height:46px!important;min-height:46px!important;
+  border-radius:50%!important;
+}
+#form .attach{
+  background:#191b20!important;color:#e7e9ed!important;
+  border:1px solid #343840!important;box-shadow:none!important;
+}
+#form .send{
+  background:linear-gradient(145deg,#e7e9ed,#bfc4cc)!important;color:#111318!important;
+  border:1px solid rgba(255,255,255,.25)!important;box-shadow:none!important;
+}
+#form .generate-btn{
+  background:#191b20!important;color:#e7e9ed!important;
+  border:1px solid #343840!important;border-radius:18px!important;
+}
+.status{color:#969ba4!important}
+.foot{color:#858b95!important}
+@media(max-width:520px){
+  #log .kaishui-home-mark{width:76px!important;height:76px!important}
+  #form{column-gap:7px!important}
+}
+</style>
+
 </head><body>
 <div class="app">
 <header><button class="site-menu-button" id="siteMenuButton" type="button" aria-label="打开页面菜单" aria-expanded="false"><span></span><span></span><span></span></button><div class="head-actions"><button class="iconbtn" id="messageCenterButton" type="button" data-page="messages" onclick="openFeature('messages')">消息中心 <i id="announcementDot" class="announcement-dot" hidden></i></button><button class="iconbtn" id="account" type="button">登录</button><button class="iconbtn" id="voice" type="button">朗读：关</button><button class="iconbtn" id="clear" type="button">新对话</button></div><nav class="site-menu" id="siteMenu" aria-label="页面导航" hidden><a href="pages/profile.html"><span>◉</span><span>个人中心</span></a><a href="pages/settings.html"><span>⚙</span><span>设置</span></a><a href="pages/about.html"><span>ⓘ</span><span>关于我们</span></a><a href="pages/history.html"><span>☷</span><span>对话历史</span></a></nav></header>
