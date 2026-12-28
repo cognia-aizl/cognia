@@ -12,9 +12,9 @@
   "theme_color": "#08090b",
   "icons": [
     {
-      "src": "./cognia-mark.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "./cognia-original-icon.jpg",
+      "sizes": "1024x1024",
+      "type": "image/jpeg",
       "purpose": "any"
     }
   ]
