@@ -2427,5 +2427,22 @@ header>.head-actions>#account,header>.head-actions>#clear{flex:1 1 0!important;m
 .kaishui-christmas-mark-wrap>.kaishui-santa-hat{animation:cogniaHatDoubleBounce 1.8s cubic-bezier(.2,.8,.25,1) both!important}
 @keyframes cogniaHatDoubleBounce{0%{opacity:0;transform:translate(8px,-26px) rotate(7deg) scale(.82)}40%{opacity:1;transform:translate(-1px,5px) rotate(31deg) scale(1.1)}57%{transform:translate(0,-7px) rotate(18deg) scale(.98)}72%{transform:translate(0,4px) rotate(29deg) scale(1.04)}85%{transform:translate(0,-3px) rotate(21deg) scale(1)}100%{opacity:1;transform:translate(0,0) rotate(24deg) scale(1)}}
 </style>
+
+<style id="cognia-round-menu-final">
+/* Stronger rounded shape for the hamburger menu and its popup */
+html body header>#siteMenuButton{
+  border-radius:18px!important;
+}
+html body header>.site-menu:not([hidden]){
+  border-radius:32px!important;
+  padding:11px!important;
+  overflow:hidden!important;
+}
+html body header>.site-menu:not([hidden])>a{
+  border-radius:22px!important;
+  min-height:48px!important;
+  margin:1px 0!important;
+}
+</style>
 </body>
 </html>
