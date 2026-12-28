@@ -2469,7 +2469,7 @@ html body #log .kaishui-home-prompt.kaishui-newyear-greeting::after{
   pointer-events:none!important;overflow:visible!important;opacity:1!important;
 }
 #cognia-newyear-garland svg{display:block!important;visibility:visible!important;width:100%!important;height:118px!important;overflow:visible!important;}
-#cognia-newyear-garland .lantern{transform-box:fill-box;transform-origin:50% 0%;animation:cogniaLanternSway 5.5s ease-in-out infinite}
+#cognia-newyear-garland .lantern-sway{transform-box:fill-box;transform-origin:50% 0%;animation:cogniaLanternSway 5.5s ease-in-out infinite}
 #cognia-newyear-garland .lantern:nth-of-type(2){animation-delay:-1.8s}
 #cognia-newyear-garland .lantern:nth-of-type(3){animation-delay:-3.4s}
 #cognia-newyear-garland .lantern-body{fill:url(#cogniaLanternRed);stroke:#a92320;stroke-width:1.1}
@@ -2478,57 +2478,35 @@ html body #log .kaishui-home-prompt.kaishui-newyear-greeting::after{
 #cognia-newyear-garland .lantern-tassel{stroke:#c69a4d;stroke-width:1.5;stroke-linecap:round;fill:none}
 #cognia-newyear-garland .lantern-glow{fill:#ffdc9a;opacity:.17;filter:blur(4px)}
 @keyframes cogniaLanternSway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
-@media(prefers-reduced-motion:reduce){#cognia-newyear-garland .lantern{animation:none!important}}
+@media(prefers-reduced-motion:reduce){#cognia-newyear-garland .lantern-sway{animation:none!important}}
 </style>
 <script id="cognia-newyear-garland-script">
 (function(){
-  if(document.getElementById('cognia-newyear-garland'))return;
-  const wrap=document.createElement('div');
-  wrap.id='cognia-newyear-garland';
-  wrap.setAttribute('aria-hidden','true');
-  const ns='http://www.w3.org/2000/svg';
-  const svg=document.createElementNS(ns,'svg');
-  svg.setAttribute('viewBox','0 0 390 118');
-  svg.setAttribute('preserveAspectRatio','none');
-  const defs=document.createElementNS(ns,'defs');
-  const gradient=document.createElementNS(ns,'linearGradient');
-  gradient.id='cogniaLanternRed';
-  gradient.setAttribute('x1','0');gradient.setAttribute('x2','1');
-  gradient.innerHTML='<stop offset="0" stop-color="#a91e22"/><stop offset=".48" stop-color="#e34b3e"/><stop offset="1" stop-color="#a91e22"/>';
-  defs.appendChild(gradient);svg.appendChild(defs);
-  const positions=[{x:48,y:20,scale:.82},{x:195,y:7,scale:1},{x:342,y:20,scale:.82}];
-  positions.forEach((p,index)=>{
-    const group=document.createElementNS(ns,'g');
-    group.setAttribute('class','lantern');
-    group.setAttribute('transform',`translate(${p.x} ${p.y}) scale(${p.scale})`);
-    const cord=document.createElementNS(ns,'path');
-    cord.setAttribute('d','M0 -18 V-2');cord.setAttribute('stroke','#a78a59');cord.setAttribute('stroke-width','1.1');cord.setAttribute('fill','none');
-    group.appendChild(cord);
-    const glow=document.createElementNS(ns,'ellipse');
-    glow.setAttribute('class','lantern-glow');glow.setAttribute('cx','0');glow.setAttribute('cy','20');glow.setAttribute('rx','22');glow.setAttribute('ry','31');
-    group.appendChild(glow);
-    const cap=document.createElementNS(ns,'path');
-    cap.setAttribute('class','lantern-cap');cap.setAttribute('d','M-12 0 Q0 -5 12 0 L9 5 Q0 8 -9 5 Z');
-    group.appendChild(cap);
-    const body=document.createElementNS(ns,'path');
-    body.setAttribute('class','lantern-body');body.setAttribute('d','M-10 5 C-17 12 -17 31 -9 39 Q0 45 9 39 C17 31 17 12 10 5 Q0 9 -10 5 Z');
-    group.appendChild(body);
-    [-7,0,7].forEach(x=>{
-      const rib=document.createElementNS(ns,'path');
-      rib.setAttribute('class','lantern-rib');
-      rib.setAttribute('d',`M${x*.45} 7 Q${x*1.35} 23 ${x*.45} 40`);
-      group.appendChild(rib);
+  function addLanterns(){
+    if(document.getElementById('cognia-newyear-garland'))return;
+    const wrap=document.createElement('div');wrap.id='cognia-newyear-garland';wrap.setAttribute('aria-hidden','true');
+    const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+    svg.setAttribute('viewBox','0 0 390 118');svg.setAttribute('preserveAspectRatio','none');
+    const defs=document.createElementNS(ns,'defs'),grad=document.createElementNS(ns,'linearGradient');
+    grad.id='cogniaLanternRed';grad.setAttribute('x1','0');grad.setAttribute('x2','1');
+    [['0','#a91e22'],['.5','#e34b3e'],['1','#a91e22']].forEach(function(v){const z=document.createElementNS(ns,'stop');z.setAttribute('offset',v[0]);z.setAttribute('stop-color',v[1]);grad.appendChild(z);});
+    defs.appendChild(grad);svg.appendChild(defs);
+    [{x:48,y:18,k:.82},{x:195,y:5,k:1},{x:342,y:18,k:.82}].forEach(function(p,index){
+      const place=document.createElementNS(ns,'g');place.setAttribute('transform','translate('+p.x+' '+p.y+') scale('+p.k+')');
+      const g=document.createElementNS(ns,'g');g.setAttribute('class','lantern-sway');g.style.animationDelay=(-index*1.7)+'s';
+      function path(d,fill,stroke,width){const e=document.createElementNS(ns,'path');e.setAttribute('d',d);e.setAttribute('fill',fill||'none');if(stroke)e.setAttribute('stroke',stroke);if(width)e.setAttribute('stroke-width',width);g.appendChild(e);}
+      path('M0 -12 V0','none','#a78a59',1.2);
+      const glow=document.createElementNS(ns,'ellipse');glow.setAttribute('cx','0');glow.setAttribute('cy','22');glow.setAttribute('rx','22');glow.setAttribute('ry','29');glow.setAttribute('fill','#ffdc9a');glow.setAttribute('opacity','.2');g.appendChild(glow);
+      path('M-12 0 Q0 -5 12 0 L9 5 Q0 8 -9 5 Z','#d7ad58','#9b6c2c',.8);
+      path('M-10 5 C-17 12 -17 31 -9 39 Q0 45 9 39 C17 31 17 12 10 5 Q0 9 -10 5 Z','url(#cogniaLanternRed)','#a92320',1.1);
+      [-6,0,6].forEach(function(x){path('M'+(x*.45)+' 7 Q'+(x*1.35)+' 23 '+(x*.45)+' 40','none','rgba(255,218,151,.8)',1);});
+      path('M-9 39 Q0 43 9 39 L6 44 Q0 47 -6 44 Z','#d7ad58','#9b6c2c',.8);
+      path('M0 45 V61 M0 50 Q-5 55 -4 61 M0 50 Q5 55 4 61','none','#c69a4d',1.5);
+      place.appendChild(g);svg.appendChild(place);
     });
-    const bottom=document.createElementNS(ns,'path');
-    bottom.setAttribute('class','lantern-cap');bottom.setAttribute('d','M-9 39 Q0 43 9 39 L6 44 Q0 47 -6 44 Z');
-    group.appendChild(bottom);
-    const tassel=document.createElementNS(ns,'path');
-    tassel.setAttribute('class','lantern-tassel');tassel.setAttribute('d','M0 45 V61 M0 50 Q-5 55 -4 61 M0 50 Q5 55 4 61');
-    group.appendChild(tassel);
-    svg.appendChild(group);
-  });
-  wrap.appendChild(svg);
-  document.body.appendChild(wrap);
+    wrap.appendChild(svg);(document.body||document.documentElement).appendChild(wrap);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addLanterns,{once:true});else addLanterns();
 })();
 </script>
 
