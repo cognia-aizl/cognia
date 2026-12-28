@@ -1,4 +1,4 @@
-const CACHE_NAME = "cognia-pwa-v3";
+const CACHE_NAME = "cognia-pwa-v4";
 const APP_SHELL = new URL("./", self.location).toString();
 
 self.addEventListener("install", event => {
