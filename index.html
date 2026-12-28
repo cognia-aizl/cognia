@@ -2524,5 +2524,33 @@ html body #log .kaishui-home-prompt.kaishui-newyear-greeting::after{
 })();
 </script>
 
+
+<style id="cognia-christmas-visible-fix">
+html.cognia-christmas-active #kaishui-christmas-lights,
+html.cognia-christmas-active #kaishui-christmas-gift,
+html.cognia-christmas-active #kaishui-christmas-note{
+  display:block!important;visibility:visible!important;opacity:1!important;
+}
+html.cognia-christmas-active #kaishui-christmas-lights{z-index:10020!important;height:56px!important}
+html.cognia-christmas-active #kaishui-christmas-lights svg{display:block!important;visibility:visible!important}
+html.cognia-christmas-active .kaishui-christmas-mark-wrap>.kaishui-santa-hat{
+  display:block!important;visibility:visible!important;opacity:1!important;
+}
+html:not(.cognia-christmas-active) .kaishui-christmas-mark-wrap>.kaishui-santa-hat{display:none!important}
+</style>
+<script id="cognia-christmas-refresh-controller">
+(function(){
+  const now=Date.now();
+  const start=Date.parse('2026-12-24T00:00:00+08:00');
+  const end=Date.parse('2026-12-31T00:00:00+08:00');
+  const active=now>=start&&now<end;
+  document.documentElement.classList.toggle('cognia-christmas-active',active);
+  if(active){
+    const wrap=document.querySelector('#kaishui-christmas-lights');
+    if(wrap){wrap.style.setProperty('display','block','important');wrap.style.setProperty('visibility','visible','important');}
+  }
+})();
+</script>
+
 </body>
 </html>
