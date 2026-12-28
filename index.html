@@ -2465,16 +2465,20 @@ html body #log .kaishui-home-prompt.kaishui-newyear-greeting::after{
   content:none!important;
 }
 #cognia-newyear-garland{
-  position:fixed!important;display:block!important;visibility:visible!important;left:0!important;top:0!important;width:100%!important;height:52px!important;z-index:10010!important;
+  position:fixed!important;display:block!important;visibility:visible!important;left:0!important;top:0!important;width:100%!important;height:118px!important;z-index:10010!important;
   pointer-events:none!important;overflow:visible!important;opacity:1!important;
 }
-#cognia-newyear-garland svg{display:block!important;visibility:visible!important;width:100%!important;height:52px!important;overflow:visible!important;}
-#cognia-newyear-garland .wire{fill:none;stroke:#35332e;stroke-width:1.45;stroke-linecap:round;opacity:.95}
-#cognia-newyear-garland .socket{fill:#555044;stroke:#35332e;stroke-width:.65}
-#cognia-newyear-garland .bulb{stroke:rgba(70,55,35,.55);stroke-width:.65;filter:drop-shadow(0 0 2px currentColor);animation:cogniaChristmasGlow 5.8s ease-in-out infinite}
-#cognia-newyear-garland .bulb-highlight{fill:rgba(255,255,255,.55);stroke:none}
-@keyframes cogniaChristmasGlow{0%,88%,100%{opacity:1}93%{opacity:.72}}
-@media(prefers-reduced-motion:reduce){#cognia-newyear-garland .bulb{animation:none!important}}
+#cognia-newyear-garland svg{display:block!important;visibility:visible!important;width:100%!important;height:118px!important;overflow:visible!important;}
+#cognia-newyear-garland .lantern{transform-box:fill-box;transform-origin:50% 0%;animation:cogniaLanternSway 5.5s ease-in-out infinite}
+#cognia-newyear-garland .lantern:nth-of-type(2){animation-delay:-1.8s}
+#cognia-newyear-garland .lantern:nth-of-type(3){animation-delay:-3.4s}
+#cognia-newyear-garland .lantern-body{fill:url(#cogniaLanternRed);stroke:#a92320;stroke-width:1.1}
+#cognia-newyear-garland .lantern-rib{fill:none;stroke:rgba(255,218,151,.72);stroke-width:1}
+#cognia-newyear-garland .lantern-cap{fill:#d7ad58;stroke:#9b6c2c;stroke-width:.8}
+#cognia-newyear-garland .lantern-tassel{stroke:#c69a4d;stroke-width:1.5;stroke-linecap:round;fill:none}
+#cognia-newyear-garland .lantern-glow{fill:#ffdc9a;opacity:.17;filter:blur(4px)}
+@keyframes cogniaLanternSway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){#cognia-newyear-garland .lantern{animation:none!important}}
 </style>
 <script id="cognia-newyear-garland-script">
 (function(){
@@ -2484,33 +2488,45 @@ html body #log .kaishui-home-prompt.kaishui-newyear-greeting::after{
   wrap.setAttribute('aria-hidden','true');
   const ns='http://www.w3.org/2000/svg';
   const svg=document.createElementNS(ns,'svg');
-  svg.setAttribute('viewBox','0 0 1000 52');
+  svg.setAttribute('viewBox','0 0 390 118');
   svg.setAttribute('preserveAspectRatio','none');
-  const wire=document.createElementNS(ns,'path');
-  wire.setAttribute('class','wire');
-  wire.setAttribute('d','M0 5 C250 43 750 43 1000 5');
-  svg.appendChild(wire);
-  const colors=['#d94b42','#e8c76b','#8fae80','#e9d9a8','#91b7c9','#d7a65a'];
-  for(let i=0;i<25;i++){
-    const t=(i+.35)/24.7;
-    const x=18+i*40.2;
-    const y=5+38*t*(1-t)*4;
-    const socket=document.createElementNS(ns,'path');
-    socket.setAttribute('class','socket');
-    socket.setAttribute('d',`M${x-2.3} ${y-1} h4.6 v3 h-4.6 z`);
-    svg.appendChild(socket);
-    const bulb=document.createElementNS(ns,'path');
-    bulb.setAttribute('class','bulb');
-    bulb.setAttribute('d',`M${x-2.7} ${y+1.5} Q${x-3.2} ${y+5} ${x-2.1} ${y+9.2} Q${x} ${y+14.5} ${x+2.1} ${y+9.2} Q${x+3.2} ${y+5} ${x+2.7} ${y+1.5} Z`);
-    bulb.style.fill=colors[i%colors.length];
-    bulb.style.color=colors[i%colors.length];
-    bulb.style.animationDelay=(i%8)*-.58+'s';
-    svg.appendChild(bulb);
-    const shine=document.createElementNS(ns,'path');
-    shine.setAttribute('class','bulb-highlight');
-    shine.setAttribute('d',`M${x-1.1} ${y+3} Q${x-1.7} ${y+6} ${x-.8} ${y+8}`);
-    svg.appendChild(shine);
-  }
+  const defs=document.createElementNS(ns,'defs');
+  const gradient=document.createElementNS(ns,'linearGradient');
+  gradient.id='cogniaLanternRed';
+  gradient.setAttribute('x1','0');gradient.setAttribute('x2','1');
+  gradient.innerHTML='<stop offset="0" stop-color="#a91e22"/><stop offset=".48" stop-color="#e34b3e"/><stop offset="1" stop-color="#a91e22"/>';
+  defs.appendChild(gradient);svg.appendChild(defs);
+  const positions=[{x:48,y:20,scale:.82},{x:195,y:7,scale:1},{x:342,y:20,scale:.82}];
+  positions.forEach((p,index)=>{
+    const group=document.createElementNS(ns,'g');
+    group.setAttribute('class','lantern');
+    group.setAttribute('transform',`translate(${p.x} ${p.y}) scale(${p.scale})`);
+    const cord=document.createElementNS(ns,'path');
+    cord.setAttribute('d','M0 -18 V-2');cord.setAttribute('stroke','#a78a59');cord.setAttribute('stroke-width','1.1');cord.setAttribute('fill','none');
+    group.appendChild(cord);
+    const glow=document.createElementNS(ns,'ellipse');
+    glow.setAttribute('class','lantern-glow');glow.setAttribute('cx','0');glow.setAttribute('cy','20');glow.setAttribute('rx','22');glow.setAttribute('ry','31');
+    group.appendChild(glow);
+    const cap=document.createElementNS(ns,'path');
+    cap.setAttribute('class','lantern-cap');cap.setAttribute('d','M-12 0 Q0 -5 12 0 L9 5 Q0 8 -9 5 Z');
+    group.appendChild(cap);
+    const body=document.createElementNS(ns,'path');
+    body.setAttribute('class','lantern-body');body.setAttribute('d','M-10 5 C-17 12 -17 31 -9 39 Q0 45 9 39 C17 31 17 12 10 5 Q0 9 -10 5 Z');
+    group.appendChild(body);
+    [-7,0,7].forEach(x=>{
+      const rib=document.createElementNS(ns,'path');
+      rib.setAttribute('class','lantern-rib');
+      rib.setAttribute('d',`M${x*.45} 7 Q${x*1.35} 23 ${x*.45} 40`);
+      group.appendChild(rib);
+    });
+    const bottom=document.createElementNS(ns,'path');
+    bottom.setAttribute('class','lantern-cap');bottom.setAttribute('d','M-9 39 Q0 43 9 39 L6 44 Q0 47 -6 44 Z');
+    group.appendChild(bottom);
+    const tassel=document.createElementNS(ns,'path');
+    tassel.setAttribute('class','lantern-tassel');tassel.setAttribute('d','M0 45 V61 M0 50 Q-5 55 -4 61 M0 50 Q5 55 4 61');
+    group.appendChild(tassel);
+    svg.appendChild(group);
+  });
   wrap.appendChild(svg);
   document.body.appendChild(wrap);
 })();
