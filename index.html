@@ -1945,8 +1945,8 @@ if ("serviceWorker" in navigator) {
       ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();
     });
     if(now-lastBurst>nextBurst){
-      if(Math.random()<.82)launch();
-      lastBurst=now;nextBurst=850+Math.random()*550;
+      launch();
+      lastBurst=now;nextBurst=420+Math.random()*280;
     }
     rockets=rockets.filter(r=>{
       const dx=r.tx-r.x,dy=r.ty-r.y,dist=Math.hypot(dx,dy);
@@ -2483,13 +2483,13 @@ html body #log .kaishui-home-prompt.kaishui-newyear-greeting::after{
 html body #log .kaishui-home-prompt.kaishui-newyear-greeting::before{content:"✦  "!important}
 html body #log .kaishui-home-prompt.kaishui-newyear-greeting::after{content:"  ✦"!important}
 #cognia-newyear-garland{
-  position:fixed;left:0;top:0;width:100%;height:58px;z-index:1001;
-  pointer-events:none;overflow:hidden;opacity:.98;
+  position:fixed!important;display:block!important;visibility:visible!important;left:0!important;top:0!important;width:100%!important;height:76px!important;z-index:10010!important;
+  pointer-events:none!important;overflow:visible!important;opacity:1!important;
   filter:drop-shadow(0 2px 5px rgba(183,39,28,.15));
 }
-#cognia-newyear-garland svg{display:block;width:100%;height:58px;overflow:visible}
-#cognia-newyear-garland .wire{fill:none;stroke:#b88a32;stroke-width:2.1;stroke-linecap:round}
-#cognia-newyear-garland .bulb{stroke:#fff0c0;stroke-width:1.2;transform-box:fill-box;transform-origin:center;animation:cogniaNewYearGlow 2.8s ease-in-out infinite}
+#cognia-newyear-garland svg{display:block!important;visibility:visible!important;width:100%!important;height:76px!important;overflow:visible!important;}
+#cognia-newyear-garland .wire{fill:none;stroke:#c79b43;stroke-width:3.2;stroke-linecap:round;filter:drop-shadow(0 1px 2px rgba(120,55,15,.4))}
+#cognia-newyear-garland .bulb{stroke:#fff8dc;stroke-width:1.8;transform-box:fill-box;transform-origin:center;animation:cogniaNewYearGlow 1.8s ease-in-out infinite}
 #cognia-newyear-garland .red{fill:#d9362b;filter:drop-shadow(0 0 5px rgba(217,54,43,.65))}
 #cognia-newyear-garland .gold{fill:#f5c451;filter:drop-shadow(0 0 6px rgba(245,196,81,.8))}
 #cognia-newyear-garland .cream{fill:#fff0c0;filter:drop-shadow(0 0 5px rgba(255,240,192,.75))}
@@ -2504,7 +2504,7 @@ html body #log .kaishui-home-prompt.kaishui-newyear-greeting::after{content:"  �
   const wrap=document.createElement('div');
   wrap.id='cognia-newyear-garland';
   wrap.setAttribute('aria-hidden','true');
-  wrap.innerHTML='<svg viewBox="0 0 1200 58" preserveAspectRatio="none"><path class="wire" d="M0 4 Q150 48 300 13 T600 13 T900 13 T1200 4"/><g><circle class="bulb gold" cx="65" cy="25" r="5"/><circle class="bulb red" cx="155" cy="37" r="5.5"/><circle class="bulb cream" cx="245" cy="28" r="4.5"/><circle class="bulb red" cx="335" cy="20" r="5.5"/><circle class="bulb gold" cx="425" cy="14" r="5"/><circle class="bulb cream" cx="515" cy="13" r="4.5"/><circle class="bulb red" cx="605" cy="13" r="5.5"/><circle class="bulb gold" cx="695" cy="13" r="5"/><circle class="bulb cream" cx="785" cy="14" r="4.5"/><circle class="bulb red" cx="875" cy="20" r="5.5"/><circle class="bulb gold" cx="965" cy="28" r="5"/><circle class="bulb cream" cx="1055" cy="37" r="4.5"/><circle class="bulb red" cx="1145" cy="25" r="5.5"/></g></svg>';
+  wrap.innerHTML='<svg viewBox="0 0 1200 76" preserveAspectRatio="none"><path class="wire" d="M0 7 Q150 66 300 20 T600 20 T900 20 T1200 7"/><g><circle class="bulb gold" cx="65" cy="36" r="7"/><circle class="bulb red" cx="155" cy="51" r="7.5"/><circle class="bulb cream" cx="245" cy="40" r="6.5"/><circle class="bulb red" cx="335" cy="29" r="7.5"/><circle class="bulb gold" cx="425" cy="22" r="7"/><circle class="bulb cream" cx="515" cy="20" r="6.5"/><circle class="bulb red" cx="605" cy="20" r="7.5"/><circle class="bulb gold" cx="695" cy="22" r="7"/><circle class="bulb cream" cx="785" cy="22" r="6.5"/><circle class="bulb red" cx="875" cy="29" r="7.5"/><circle class="bulb gold" cx="965" cy="40" r="7"/><circle class="bulb cream" cx="1055" cy="51" r="6.5"/><circle class="bulb red" cx="1145" cy="36" r="7.5"/></g></svg>';
   document.body.appendChild(wrap);
 })();
 </script>
