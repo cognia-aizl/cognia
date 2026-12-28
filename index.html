@@ -1529,7 +1529,7 @@ inp.style.height='52px';
     }
     const visibleHome=log.querySelector('.kaishui-home');
     const visiblePrompt=visibleHome&&visibleHome.querySelector('.kaishui-home-prompt');
-    if(visiblePrompt)visiblePrompt.textContent='今天想聊点什么？';
+    if(visiblePrompt)visiblePrompt.textContent=getKaishuiHomePrompt();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',syncKaishuiWelcome,{once:true});
   else syncKaishuiWelcome();
