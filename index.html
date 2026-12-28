@@ -1002,7 +1002,7 @@ header{border-color:#292d33!important}
 .kaishui-santa-hat{
   top:5px!important;right:5px!important;
   width:27px!important;height:23px!important;
-  transform:rotate(0deg)!important;
+  /* Keep transform available to the entrance animation. */
   transform-origin:50% 85%!important;
   animation:cogniaHatSettle .85s cubic-bezier(.2,.8,.2,1) both!important;
 }
@@ -1055,7 +1055,7 @@ header{border-color:#292d33!important}
 .kaishui-santa-hat{
   top:-9px!important;right:-7px!important;
   width:31px!important;height:27px!important;
-  transform:rotate(12deg)!important;
+  /* Do not lock transform: keyframes control the hat bounce. */
   transform-origin:75% 90%!important;
   z-index:5!important;
 }
