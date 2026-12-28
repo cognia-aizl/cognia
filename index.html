@@ -1325,10 +1325,7 @@ function makeKaishuiLogoTransparent(mark,source){
   mark.src=source;
 }
 function getKaishuiHomePrompt(){
-  const now=Date.now();
-  if(now>=Date.UTC(2026,11,24,16) && now<Date.UTC(2026,11,29,16)){const christmas=['圣诞节快乐！🎄','圣诞节快乐！','愿你今天有个好心情。','圣诞节，今天想聊点什么？'];return christmas[Math.floor(Math.random()*christmas.length)];}
-  if(now>=Date.UTC(2026,11,31,16) && now<Date.UTC(2027,0,6,16))return '新年快乐🎉';
-  const prompts=['今天有什么安排？','今天想聊些什么？'];
+  const prompts=['What would you like to explore today?','What is on your mind?'];
   return prompts[Math.floor(Math.random()*prompts.length)];
 }
 function renderKaishuiHome(){
@@ -1349,7 +1346,7 @@ function renderKaishuiHome(){
   }
   const homePrompt=home.querySelector('.kaishui-home-prompt');
   homePrompt.textContent=getKaishuiHomePrompt();
-  homePrompt.classList.toggle('kaishui-newyear-greeting',homePrompt.textContent==='新年快乐🎉');
+  homePrompt.classList.remove('kaishui-newyear-greeting');
 }
 function resetChatView(message='新对话已开始'){
   conversation=[];currentChatId=null;log.replaceChildren();renderKaishuiHome();
@@ -1516,7 +1513,7 @@ inp.style.height='52px';
       const prompt=document.createElement('p');
       prompt.className='kaishui-home-prompt';
       prompt.textContent=getKaishuiHomePrompt();
-      prompt.classList.toggle('kaishui-newyear-greeting',prompt.textContent==='新年快乐🎉');
+      prompt.classList.remove('kaishui-newyear-greeting');
       home.append(mark,prompt);
       log.append(home);
     }
@@ -1545,7 +1542,7 @@ header>.head-actions>.iconbtn{
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js", {scope:"./"}).catch(error => console.warn("KAISHUI offline support unavailable:", error));
+    navigator.serviceWorker.register("./service-worker.js", {scope:"./"}).catch(error => console.warn("COGNIA offline support unavailable:", error));
   });
 }
 </script>
