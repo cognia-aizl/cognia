@@ -1506,10 +1506,9 @@ inp.style.height='52px';
       const mark=document.createElement('img');
       mark.className='kaishui-home-mark';
       mark.alt='COGNIA';
-      const logo=document.querySelector('header .logo');
-      if(logo){
-        makeKaishuiLogoTransparent(mark,logo.currentSrc||logo.src);
-      }
+      /* Header wordmark is intentionally removed; load the approved center artwork directly. */
+      mark.src='https://raw.githubusercontent.com/kaishuizh/kaishuizs/main/cognia-original-icon.jpg?center=11';
+      mark.onerror=()=>{mark.onerror=null;mark.src='https://cdn.jsdelivr.net/gh/kaishuizh/kaishuizs@main/cognia-original-icon.jpg?center=11';};
       const prompt=document.createElement('p');
       prompt.className='kaishui-home-prompt';
       prompt.textContent=getKaishuiHomePrompt();
