@@ -1775,85 +1775,10 @@ if ("serviceWorker" in navigator) {
 @media(max-width:420px){.kaishui-christmas-mark-wrap{width:92px;height:92px;margin-bottom:22px}}
 @media(prefers-reduced-motion:reduce){#kaishui-christmas-lights i,#kaishui-christmas-gift,.kaishui-santa-hat{animation:none!important}#kaishui-christmas-note{transition:none}}
 </style>
-<script>
-(function(){
-  const startAt=Date.UTC(2026,11,24,16),endAt=Date.UTC(2026,11,29,16);
-  if(Date.now()<startAt||Date.now()>=endAt)return;
-  const lights=document.createElement('div');
-  lights.id='kaishui-christmas-lights';
-  lights.setAttribute('aria-hidden','true');
-  function placeBulbs(){
-    const w=Math.max(document.documentElement.clientWidth,window.innerWidth||0);
-    const ns='http://www.w3.org/2000/svg';
-    const svg=document.createElementNS(ns,'svg');
-    svg.setAttribute('viewBox','0 0 '+w+' 56');
-    svg.setAttribute('preserveAspectRatio','none');
-
-    // One gently sagging, continuous cable with naturally spaced warm bulbs.
-    const wire=document.createElementNS(ns,'path');
-    wire.setAttribute('class','kai-garland-wire');
-    wire.setAttribute('d','M -8 5 C '+(w*.2)+' 3 '+(w*.27)+' 34 '+(w*.5)+' 22 C '+(w*.73)+' 10 '+(w*.8)+' 3 '+(w+8)+' 5');
-    svg.append(wire);
-
-    function cableY(t){
-      const p=t<.5?t*2:(t-.5)*2;
-      if(t<.5)return (1-p)*(1-p)*5+2*(1-p)*p*3+p*p*22;
-      return (1-p)*(1-p)*22+2*(1-p)*p*3+p*p*5;
-    }
-    for(let i=0;i<23;i++){
-      const t=i/22, x=t*w, y=cableY(t);
-      const socket=document.createElementNS(ns,'path');
-      socket.setAttribute('class','kai-garland-socket');
-      socket.setAttribute('d','M '+x+' '+(y-1)+' v 3');
-      svg.append(socket);
-
-      const bulb=document.createElementNS(ns,'path');
-      bulb.setAttribute('class','kai-garland-bulb');
-      bulb.setAttribute('d','M '+(x-1.45)+' '+(y+1)+' C '+(x-1.7)+' '+(y+3)+' '+(x-2.8)+' '+(y+5)+' '+(x-1.9)+' '+(y+7)+' C '+(x-1)+' '+(y+9)+' '+(x+1)+' '+(y+9)+' '+(x+1.9)+' '+(y+7)+' C '+(x+2.8)+' '+(y+5)+' '+(x+1.7)+' '+(y+3)+' '+(x+1.45)+' '+(y+1)+' Z');
-      // Mostly warm white, with a few classic festive colors mixed in.
-      const bulbPalette=[
-        ['#fff3d5','#d5b978','rgba(255,225,166,.72)'],
-        ['#e85b55','#a93232','rgba(232,91,85,.62)'],
-        ['#fff3d5','#d5b978','rgba(255,225,166,.72)'],
-        ['#75a878','#426b48','rgba(117,168,120,.58)'],
-        ['#fff3d5','#d5b978','rgba(255,225,166,.72)'],
-        ['#f2c66d','#b68a3e','rgba(242,198,109,.62)'],
-        ['#fff3d5','#d5b978','rgba(255,225,166,.72)'],
-        ['#e85b55','#a93232','rgba(232,91,85,.62)'],
-        ['#fff3d5','#d5b978','rgba(255,225,166,.72)'],
-        ['#a9c9dc','#6d9bb5','rgba(169,201,220,.58)'],
-        ['#fff3d5','#d5b978','rgba(255,225,166,.72)'],
-        ['#75a878','#426b48','rgba(117,168,120,.58)']
-      ];
-      const colors=bulbPalette[i%bulbPalette.length];
-      bulb.style.fill=colors[0];
-      bulb.style.stroke=colors[1];
-      bulb.style.filter='drop-shadow(0 0 2.6px '+colors[2]+')';
-      bulb.style.animationDelay=((i%6)*.23)+'s';
-      svg.append(bulb);
-    }
-    lights.replaceChildren(svg);
-  }
-  placeBulbs();
-  window.addEventListener('resize',placeBulbs,{passive:true});
-  document.body.append(lights);
-  const gift=document.createElement('button');gift.id='kaishui-christmas-gift';gift.type='button';gift.textContent='🎁';gift.setAttribute('aria-label','打开圣诞祝福');
-  const note=document.createElement('div');note.id='kaishui-christmas-note';note.textContent='🎄 圣诞快乐！愿这个冬天有温暖、有惊喜，也有值得期待的小事。';
-  gift.addEventListener('click',()=>note.classList.toggle('show'));
-  document.body.append(gift,note);
-})();
-</script>
 
 
-/* COGNIA home-screen and navigation contrast corrections */
-.brand .logo{width:43px!important;height:43px!important;object-fit:contain!important;border-radius:12px!important;background:#050506!important;border:1px solid #383a40!important;}
-#log .kaishui-home-mark{width:112px!important;height:112px!important;object-fit:contain!important;background:transparent!important;filter:none!important;mix-blend-mode:normal!important;}
-#log .kaishui-home-prompt{color:#f3f4f6!important;font-size:21px!important;font-weight:600!important;letter-spacing:.1px!important;}
-#account{background:#f1f2f4!important;color:#111216!important;-webkit-text-fill-color:#111216!important;border:1px solid #f1f2f4!important;font-weight:700!important;}
-#messageCenterButton,#voice,#clear{background:#f1f2f4!important;color:#111216!important;-webkit-text-fill-color:#111216!important;border-color:#d8dbe0!important;}
-.foot{color:#92969e!important;letter-spacing:1.4px!important;}
-#kaishuiSnowCanvas,#kaishuiNewYearCanvas,#kaishui-christmas-lights,#kaishui-christmas-gift,#kaishui-christmas-note{display:none!important;}
-</body></html>
+
+
 
 <style>
 
@@ -2156,4 +2081,13 @@ html[data-kaishui-theme="dark"] #featureTheme{background:#292929!important;color
   .message-actions,.kai-page-enter,.thinking-mark,.thinking-k,.thinking-orbit,.thinking-orbit:after{animation:none!important}
   html,body,.app,header,#log,.bubble,#form,#inp,.composer-tools button,.iconbtn,.feature-card,.feature-row,.feature-history-item,.announcement-item,.site-menu,.site-menu a,.auth-card,.auth-card input,.chat-actions-card,.chat-actions-list button,.pages-nav a,.pages-nav button,.message-actions button{transition:none!important}
 }
+
+/* COGNIA visual fixes: keep all styling inside this stylesheet */
+.brand .logo{width:43px!important;height:43px!important;object-fit:contain!important;border-radius:12px!important;background:#050506!important;border:1px solid #383a40!important}
+#log .kaishui-home-mark{width:112px!important;height:112px!important;object-fit:contain!important;background:transparent!important;filter:none!important;mix-blend-mode:normal!important}
+#log .kaishui-home-prompt{color:#f3f4f6!important;font-size:21px!important;font-weight:600!important;letter-spacing:.1px!important}
+#account,#messageCenterButton,#voice,#clear{background:#f1f2f4!important;color:#111216!important;-webkit-text-fill-color:#111216!important;border-color:#d8dbe0!important}
+#account{border:1px solid #f1f2f4!important;font-weight:700!important}
+.foot{color:#92969e!important;letter-spacing:1.4px!important}
+#kaishuiSnowCanvas,#kaishuiNewYearCanvas,#kaishui-christmas-lights,#kaishui-christmas-gift,#kaishui-christmas-note{display:none!important}
 </style>
