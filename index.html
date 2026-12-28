@@ -930,7 +930,7 @@ html,body,button,input,textarea,select{
 <header><button class="site-menu-button" id="siteMenuButton" type="button" aria-label="打开页面菜单" aria-expanded="false"><span></span><span></span><span></span></button><div class="brand"><img class="logo" src="./cognia-mark.svg" alt="COGNIA logo"><div>COGNIA</div></div><div class="head-actions"><button class="iconbtn" id="messageCenterButton" type="button" data-page="messages" onclick="openFeature('messages')">消息中心 <i id="announcementDot" class="announcement-dot" hidden></i></button><button class="iconbtn" id="account" type="button">登录</button><button class="iconbtn" id="voice" type="button">朗读：关</button><button class="iconbtn" id="clear" type="button">新对话</button></div><nav class="site-menu" id="siteMenu" aria-label="页面导航" hidden><a href="pages/profile.html"><span>◉</span><span>个人中心</span></a><a href="pages/settings.html"><span>⚙</span><span>设置</span></a><a href="pages/about.html"><span>ⓘ</span><span>关于我们</span></a><a href="pages/history.html"><span>☷</span><span>对话历史</span></a></nav></header>
 
 <div class="feature-backdrop" id="featurePanel" role="dialog" aria-modal="true" aria-labelledby="featureTitle"><section class="feature-card"><div class="feature-head"><h2 id="featureTitle">个人中心</h2><button class="feature-close" id="featureClose" type="button" aria-label="关闭" onclick="event.preventDefault();event.stopPropagation();const p=document.getElementById('featurePanel');p.classList.remove('show');p.style.setProperty('display','none','important');p.hidden=true;">×</button></div><div class="feature-tabs"><button type="button" data-page="messages" class="active">消息中心</button></div><div class="feature-content" id="featureContent"></div></section></div><main id="log" aria-live="polite"></main>
-<div id="attachmentPreview" class="attachment-preview" aria-live="polite"></div><div class="status" id="status">界面已就绪 · AI 服务尚未连接</div><div class="composer-tools" aria-label="聊天工具"><button type="button" id="toolGenerateImage"><span aria-hidden="true">▧</span> 生图</button><button type="button" id="toolCamera"><span aria-hidden="true">◎</span> 拍照</button><button type="button" id="toolVideo" aria-label="生成视频" onclick="const b=this;const old=b.innerHTML;b.textContent='此功能暂未开放';b.style.background='#171717';b.style.color='#fff';b.style.borderColor='#171717';clearTimeout(window.kaishuiVideoButtonTimer);window.kaishuiVideoButtonTimer=setTimeout(()=>{b.innerHTML=old;b.style.background='#fff';b.style.color='';b.style.borderColor='#dedede';},2600)"><span aria-hidden="true">▷</span> 生成视频</button></div><form id="form"><button class="attach" id="attach" type="button" aria-label="添加附件"><span aria-hidden="true">＋</span></button><button class="generate-btn" id="generateImage" type="button" style="display:none">生图</button><input id="imageInput" type="file" accept="image/*,.pdf,.docx,.txt"><input id="inp" type="text" placeholder="想说点什么…" maxlength="4000" autocomplete="off" aria-label="输入消息"><button class="send" id="send" type="submit" aria-label="发送消息"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg></button></form><div class="foot">KAISHUI · YOUR IDEAS, STRAIGHT UP</div></div><div class="auth-backdrop" id="chatActionsPanel"><div class="auth-card chat-actions-card"><h2>对话管理</h2><p>选择要进行的操作。</p><div class="chat-actions-list"><button id="startNewChat" type="button">开始新对话</button><button id="deleteCurrentChat" type="button" class="danger-action">删除当前对话记录</button><button id="deleteAllChats" type="button" class="danger-action">删除全部聊天记录</button><button id="closeChatActions" type="button" class="secondary">取消</button></div><div class="auth-note" id="chatActionsNote"></div></div></div><div class="auth-backdrop" id="authPanel"><div class="auth-card"><h2>登录 KAISHUI</h2><p>输入邮箱，我们会发送一次性验证码。</p><input id="authEmail" type="email" placeholder="你的邮箱地址" autocomplete="email"><input id="authCode" inputmode="numeric" autocomplete="one-time-code" placeholder="输入邮箱验证码" style="display:none"><div class="auth-actions"><button id="authSend" type="button">发送验证码</button><button id="authVerify" type="button" style="display:none">验证并登录</button><button class="secondary" id="authClose" type="button">关闭</button></div><div class="creator-login">
+<div id="attachmentPreview" class="attachment-preview" aria-live="polite"></div><div class="status" id="status">界面已就绪 · AI 服务尚未连接</div><div class="composer-tools" aria-label="聊天工具"><button type="button" id="toolGenerateImage"><span aria-hidden="true">▧</span> 生图</button><button type="button" id="toolCamera"><span aria-hidden="true">◎</span> 拍照</button><button type="button" id="toolVideo" aria-label="生成视频" onclick="const b=this;const old=b.innerHTML;b.textContent='此功能暂未开放';b.style.background='#171717';b.style.color='#fff';b.style.borderColor='#171717';clearTimeout(window.kaishuiVideoButtonTimer);window.kaishuiVideoButtonTimer=setTimeout(()=>{b.innerHTML=old;b.style.background='#fff';b.style.color='';b.style.borderColor='#dedede';},2600)"><span aria-hidden="true">▷</span> 生成视频</button></div><form id="form"><button class="attach" id="attach" type="button" aria-label="添加附件"><span aria-hidden="true">＋</span></button><button class="generate-btn" id="generateImage" type="button" style="display:none">生图</button><input id="imageInput" type="file" accept="image/*,.pdf,.docx,.txt"><input id="inp" type="text" placeholder="想说点什么…" maxlength="4000" autocomplete="off" aria-label="输入消息"><button class="send" id="send" type="submit" aria-label="发送消息"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg></button></form><div class="foot">COGNIA · THINK BEYOND.</div></div><div class="auth-backdrop" id="chatActionsPanel"><div class="auth-card chat-actions-card"><h2>对话管理</h2><p>选择要进行的操作。</p><div class="chat-actions-list"><button id="startNewChat" type="button">开始新对话</button><button id="deleteCurrentChat" type="button" class="danger-action">删除当前对话记录</button><button id="deleteAllChats" type="button" class="danger-action">删除全部聊天记录</button><button id="closeChatActions" type="button" class="secondary">取消</button></div><div class="auth-note" id="chatActionsNote"></div></div></div><div class="auth-backdrop" id="authPanel"><div class="auth-card"><h2>登录 COGNIA</h2><p>输入邮箱，我们会发送一次性验证码。</p><input id="authEmail" type="email" placeholder="你的邮箱地址" autocomplete="email"><input id="authCode" inputmode="numeric" autocomplete="one-time-code" placeholder="输入邮箱验证码" style="display:none"><div class="auth-actions"><button id="authSend" type="button">发送验证码</button><button id="authVerify" type="button" style="display:none">验证并登录</button><button class="secondary" id="authClose" type="button">关闭</button></div><div class="creator-login">
   <div class="creator-title">创作者验证</div>
   <input id="creatorPassword" type="password" placeholder="输入创作者密码" autocomplete="current-password">
   <button id="creatorVerify" type="button">验证创作者身份</button>
@@ -1320,26 +1320,8 @@ const sendBtn=document.getElementById('send');
 const chatActionsPanel=document.getElementById('chatActionsPanel');
 const chatActionsNote=document.getElementById('chatActionsNote');
 function makeKaishuiLogoTransparent(mark,source){
-  mark.onload=()=>{
-    try{
-      const canvas=document.createElement('canvas');
-      canvas.width=mark.naturalWidth;canvas.height=mark.naturalHeight;
-      const ctx=canvas.getContext('2d',{willReadFrequently:true});
-      ctx.drawImage(mark,0,0);
-      const image=ctx.getImageData(0,0,canvas.width,canvas.height);
-      const d=image.data;
-      for(let i=0;i<d.length;i+=4){
-        const brightness=(d[i]+d[i+1]+d[i+2])/3;
-        // The source is a black symbol on a bright lime JPEG background.
-        // Keep dark logo pixels; make every bright background pixel transparent.
-        const alpha=Math.max(0,Math.min(255,Math.round((150-brightness)*5)));
-        d[i]=0;d[i+1]=0;d[i+2]=0;d[i+3]=alpha;
-      }
-      ctx.putImageData(image,0,0);
-      mark.onload=null;
-      mark.src=canvas.toDataURL('image/png');
-    }catch(e){console.warn('KAISHUI logo transparency conversion failed',e);}
-  };
+  /* COGNIA uses its original metallic SVG mark; do not recolor it through canvas. */
+  mark.onload=null;
   mark.src=source;
 }
 function getKaishuiHomePrompt(){
@@ -1580,7 +1562,7 @@ if ("serviceWorker" in navigator) {
 </style>
 <script>
 (function(){
-  const startAt=Date.UTC(2026,11,24,16),endAt=Date.UTC(2026,11,29,16);
+  const startAt=0,endAt=0;
   const canvas=document.getElementById('kaishuiSnowCanvas');
   if(!canvas)return;
   const ctx=canvas.getContext('2d',{alpha:true});
@@ -1779,7 +1761,7 @@ if ("serviceWorker" in navigator) {
 </script>
 
 <!-- KAISHUI Christmas atmosphere: seasonal decorations only -->
-<style id="kaishui-christmas-atmosphere">
+<style id="kaishui-christmas-atmosphere">\n/* Seasonal KAISHUI decorations disabled for the COGNIA rebrand. */
 #kaishui-christmas-lights{position:fixed;z-index:999;top:0;left:0;width:100vw;height:56px;pointer-events:none;overflow:hidden}
 #kaishui-christmas-lights svg{display:block;width:100%;height:56px;overflow:visible}
 #kaishui-christmas-lights .kai-garland-wire{fill:none;stroke:#354038;stroke-width:1.15;stroke-linecap:round;opacity:.9}
@@ -1865,6 +1847,15 @@ if ("serviceWorker" in navigator) {
 })();
 </script>
 
+
+/* COGNIA home-screen and navigation contrast corrections */
+.brand .logo{width:43px!important;height:43px!important;object-fit:contain!important;border-radius:12px!important;background:#050506!important;border:1px solid #383a40!important;}
+#log .kaishui-home-mark{width:112px!important;height:112px!important;object-fit:contain!important;background:transparent!important;filter:none!important;mix-blend-mode:normal!important;}
+#log .kaishui-home-prompt{color:#f3f4f6!important;font-size:21px!important;font-weight:600!important;letter-spacing:.1px!important;}
+#account{background:#f1f2f4!important;color:#111216!important;-webkit-text-fill-color:#111216!important;border:1px solid #f1f2f4!important;font-weight:700!important;}
+#messageCenterButton,#voice,#clear{background:#f1f2f4!important;color:#111216!important;-webkit-text-fill-color:#111216!important;border-color:#d8dbe0!important;}
+.foot{color:#92969e!important;letter-spacing:1.4px!important;}
+#kaishuiSnowCanvas,#kaishuiNewYearCanvas,#kaishui-christmas-lights,#kaishui-christmas-gift,#kaishui-christmas-note{display:none!important;}
 </body></html>
 
 <style>
