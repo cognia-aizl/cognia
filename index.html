@@ -1784,7 +1784,7 @@ if ("serviceWorker" in navigator) {
   display:none;contain:strict;
 }
 #kaishuiSnowCanvas.kaishui-snow-active{display:block}
-@media(prefers-reduced-motion:reduce){#kaishuiSnowCanvas{display:none!important}}
+/* Snowfall remains visible when the seasonal effect is active. */
 </style>
 <script>
 (function(){
@@ -1793,7 +1793,7 @@ if ("serviceWorker" in navigator) {
   if(!canvas)return;
   const ctx=canvas.getContext('2d',{alpha:true});
   if(!ctx)return;
-  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced=false; // Keep the requested snowfall visible even when device motion reduction is enabled.
   let width=0,height=0,flakes=[],raf=0,running=false,lastFrame=0,wind=0,windTarget=0,windChange=0;
   function active(){const now=Date.now();return now>=startAt&&now<endAt&&!reduced;}
   function resize(){
@@ -2574,6 +2574,11 @@ html.cognia-christmas-active #kaishui-christmas-lights svg{
   const end=Date.parse('2026-12-31T00:00:00+08:00');
   const active=now>=start&&now<end;
   document.documentElement.classList.toggle('cognia-christmas-active',active);
+  const canvas=document.getElementById('kaishuiSnowCanvas');
+  if(canvas&&now<Date.parse('2027-03-01T00:00:00+08:00')){
+    canvas.style.setProperty('display','block','important');
+    canvas.classList.add('kaishui-snow-active');
+  }
   const lights=document.getElementById('kaishui-christmas-lights');
   if(lights&&active){
     lights.style.setProperty('display','block','important');
