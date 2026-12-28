@@ -1526,7 +1526,7 @@ function makeKaishuiLogoTransparent(mark,source){
 function getKaishuiHomePrompt(){
   const testMode=new URLSearchParams(location.search).get('newyear-test')==='1';
   const now=Date.now();
-  const officialMode=now>=Date.UTC(2026,11,31,16)&&now<Date.UTC(2027,0,6,16);
+  const officialMode=now>=Date.UTC(2026,11,31,16)&&now<Date.parse('2027-03-01T00:00:00+08:00');
   if(testMode||officialMode)return '新年快乐🎉';
   const prompts=[
     '今天想聊点什么？',
@@ -1560,7 +1560,7 @@ function renderKaishuiHome(){
   }
   const homePrompt=home.querySelector('.kaishui-home-prompt');
   homePrompt.textContent=getKaishuiHomePrompt();
-  homePrompt.classList.toggle('kaishui-newyear-greeting',new URLSearchParams(location.search).get('newyear-test')==='1'||(Date.now()>=Date.UTC(2026,11,31,16)&&Date.now()<Date.UTC(2027,0,6,16)));
+  homePrompt.classList.toggle('kaishui-newyear-greeting',new URLSearchParams(location.search).get('newyear-test')==='1'||(Date.now()>=Date.UTC(2026,11,31,16)&&Date.now()<Date.parse('2027-03-01T00:00:00+08:00')));
 }
 function resetChatView(message='新对话已开始'){
   conversation=[];currentChatId=null;log.replaceChildren();renderKaishuiHome();
@@ -1739,7 +1739,7 @@ inp.style.height='52px';
       const prompt=document.createElement('p');
       prompt.className='kaishui-home-prompt';
       prompt.textContent=getKaishuiHomePrompt();
-      prompt.classList.toggle('kaishui-newyear-greeting',new URLSearchParams(location.search).get('newyear-test')==='1'||(Date.now()>=Date.UTC(2026,11,31,16)&&Date.now()<Date.UTC(2027,0,6,16)));
+      prompt.classList.toggle('kaishui-newyear-greeting',new URLSearchParams(location.search).get('newyear-test')==='1'||(Date.now()>=Date.UTC(2026,11,31,16)&&Date.now()<Date.parse('2027-03-01T00:00:00+08:00')));
       home.append(mark,prompt);
       log.append(home);
     }
@@ -1788,7 +1788,7 @@ if ("serviceWorker" in navigator) {
 </style>
 <script>
 (function(){
-  const startAt=0,endAt=Date.parse('2027-01-07T00:00:00+08:00');
+  const startAt=0,endAt=Date.parse('2027-03-01T00:00:00+08:00');
   const canvas=document.getElementById('kaishuiSnowCanvas');
   if(!canvas)return;
   const ctx=canvas.getContext('2d',{alpha:true});
@@ -1891,7 +1891,7 @@ if ("serviceWorker" in navigator) {
 <script>
 (function(){
   const startAt=Date.UTC(2026,11,31,16);
-  const endAt=Date.UTC(2027,0,6,16);
+  const endAt=Date.parse('2027-03-01T00:00:00+08:00');
   const canvas=document.getElementById('kaishuiNewYearCanvas');
   if(!canvas)return;
   const ctx=canvas.getContext('2d',{alpha:true});
@@ -1983,6 +1983,26 @@ if ("serviceWorker" in navigator) {
     if(active())start();
     else if(Date.now()>=endAt){stop();clearInterval(checker);}
   },15000);
+})();
+</script>
+
+
+<style id="cognia-seasonal-date-rules">
+  html.cognia-christmas-active #kaishui-christmas-lights,
+  html.cognia-christmas-active #kaishui-christmas-gift,
+  html.cognia-christmas-active #kaishui-christmas-note{display:block!important;visibility:visible!important}
+  html.cognia-christmas-active .kaishui-santa-hat{display:block!important}
+  html:not(.cognia-christmas-active) .kaishui-santa-hat{display:none!important}
+</style>
+<script id="cognia-seasonal-date-controller">
+(function(){
+  const now=Date.now();
+  const christmasStart=Date.parse('2026-12-24T00:00:00+08:00');
+  const christmasEnd=Date.parse('2026-12-31T00:00:00+08:00');
+  const newYearStart=Date.parse('2027-01-01T00:00:00+08:00');
+  const newYearEnd=Date.parse('2027-03-01T00:00:00+08:00');
+  document.documentElement.classList.toggle('cognia-christmas-active',now>=christmasStart&&now<christmasEnd);
+  document.documentElement.classList.toggle('cognia-newyear-official-active',now>=newYearStart&&now<newYearEnd);
 })();
 </script>
 
