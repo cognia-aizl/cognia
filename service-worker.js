@@ -1,4 +1,4 @@
-const CACHE_NAME = "kaishui-pwa-v2";
+const CACHE_NAME = "cognia-pwa-v3";
 const APP_SHELL = new URL("./", self.location).toString();
 
 self.addEventListener("install", event => {
@@ -12,7 +12,7 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(key => key.startsWith("kaishui-pwa-") && key !== CACHE_NAME).map(key => caches.delete(key)));
+    await Promise.all(keys.filter(key => (key.startsWith("kaishui-pwa-") || key.startsWith("cognia-pwa-")) && key !== CACHE_NAME).map(key => caches.delete(key)));
     await self.clients.claim();
   })());
 });
@@ -34,7 +34,7 @@ self.addEventListener("fetch", event => {
         return response;
       } catch (error) {
         const cached = await caches.match(request) || await caches.match(APP_SHELL);
-        return cached || new Response("KAISHUI 暂时无法连接网络，请检查网络后重试。", {
+        return cached || new Response("COGNIA 暂时无法连接网络，请检查网络后重试。", {
           status: 503, headers: {"Content-Type":"text/plain; charset=utf-8"}
         });
       }
