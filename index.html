@@ -924,7 +924,7 @@ html,body,button,input,textarea,select{
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="COGNIA">
-<link rel="icon" type="image/svg+xml" href="./cognia-original-icon.jpg"><link rel="apple-touch-icon" href="./cognia-original-icon.jpg">
+<link rel="icon" type="image/svg+xml" href="https://cdn.jsdelivr.net/gh/kaishuizh/kaishuizs@main/cognia-original-icon.jpg"><link rel="apple-touch-icon" href="./cognia-original-icon.jpg">
 </head><body>
 <div class="app">
 <header><button class="site-menu-button" id="siteMenuButton" type="button" aria-label="打开页面菜单" aria-expanded="false"><span></span><span></span><span></span></button><div class="head-actions"><button class="iconbtn" id="messageCenterButton" type="button" data-page="messages" onclick="openFeature('messages')">消息中心 <i id="announcementDot" class="announcement-dot" hidden></i></button><button class="iconbtn" id="account" type="button">登录</button><button class="iconbtn" id="voice" type="button">朗读：关</button><button class="iconbtn" id="clear" type="button">新对话</button></div><nav class="site-menu" id="siteMenu" aria-label="页面导航" hidden><a href="pages/profile.html"><span>◉</span><span>个人中心</span></a><a href="pages/settings.html"><span>⚙</span><span>设置</span></a><a href="pages/about.html"><span>ⓘ</span><span>关于我们</span></a><a href="pages/history.html"><span>☷</span><span>对话历史</span></a></nav></header>
@@ -1337,7 +1337,8 @@ function renderKaishuiHome(){
     const mark=document.createElement('img');
     mark.className='kaishui-home-mark';
     mark.alt='COGNIA';
-    mark.src='./cognia-original-icon.jpg';
+    mark.src='https://cdn.jsdelivr.net/gh/kaishuizh/kaishuizs@main/cognia-original-icon.jpg?v=10';
+    mark.onerror=()=>{mark.onerror=null;mark.src='https://raw.githubusercontent.com/kaishuizh/kaishuizs/main/cognia-original-icon.jpg';};
     const prompt=document.createElement('p');
     prompt.className='kaishui-home-prompt';
     const markWrap=document.createElement('div');markWrap.className='kaishui-christmas-mark-wrap';markWrap.append(mark);if(Date.now()>=Date.UTC(2026,11,24,16)&&Date.now()<Date.UTC(2026,11,29,16)){const hat=document.createElement('span');hat.className='kaishui-santa-hat';hat.setAttribute('aria-hidden','true');markWrap.append(hat);}home.append(markWrap,prompt);
