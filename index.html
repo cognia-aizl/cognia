@@ -1129,20 +1129,8 @@ header #account,header #clear{flex:1 1 0!important;min-width:0!important}
 
 <style id="cognia-apple-interaction-motion">
 /* Subtle, spring-like transitions inspired by Apple's motion principles. */
-#siteMenu{
-  transform-origin:top left;
-  opacity:0;
-  transform:translateY(-7px) scale(.965);
-  transition:opacity .18s ease,transform .24s cubic-bezier(.2,.8,.2,1);
-  pointer-events:none;
-}
+#siteMenu{transform-origin:top left;pointer-events:auto}
 #siteMenu[hidden]{display:none!important}
-#siteMenu.cognia-menu-open{
-  opacity:1;transform:translateY(0) scale(1);pointer-events:auto;
-}
-#siteMenu.cognia-menu-closing{
-  opacity:0;transform:translateY(-5px) scale(.97);pointer-events:none;
-}
 #siteMenuButton{transition:transform .22s cubic-bezier(.2,.8,.2,1),background-color .2s ease}
 #siteMenuButton:active,#account:active,#clear:active{transform:scale(.94)}
 #authPanel.show,#chatActionsPanel.show{
@@ -1181,31 +1169,7 @@ header #account,header #clear{flex:1 1 0!important;min-width:0!important}
 
 <style id="cognia-motion-conflict-fix">
 /* Final motion layer: override legacy animations that previously masked these transitions. */
-html body header #siteMenu{
-  opacity:0!important;
-  transform-origin:top left!important;
-  pointer-events:none!important;
-  will-change:opacity,transform;
-}
-html body header #siteMenu.cognia-menu-open{
-  opacity:1!important;
-  pointer-events:auto!important;
-  animation:cogniaMenuEnter .38s cubic-bezier(.18,.88,.25,1) both!important;
-}
-html body header #siteMenu.cognia-menu-closing{
-  opacity:0!important;
-  pointer-events:none!important;
-  animation:cogniaMenuExit .28s cubic-bezier(.4,0,.8,.2) both!important;
-}
-@keyframes cogniaMenuEnter{
-  0%{opacity:0;transform:translate3d(0,-18px,0) scale(.90)}
-  70%{opacity:1;transform:translate3d(0,2px,0) scale(1.015)}
-  100%{opacity:1;transform:translate3d(0,0,0) scale(1)}
-}
-@keyframes cogniaMenuExit{
-  0%{opacity:1;transform:translate3d(0,0,0) scale(1)}
-  100%{opacity:0;transform:translate3d(0,-12px,0) scale(.94)}
-}
+/* Menu motion is driven by Web Animations API to avoid CSS priority conflicts. */
 html body #authPanel.show,
 html body #chatActionsPanel.show{
   animation:cogniaBackdropIn .28s ease-out both!important;
@@ -1269,24 +1233,41 @@ html body #chatActionsPanel.cognia-panel-closing .chat-actions-card{
 const log=document.getElementById('log'),inp=document.getElementById('inp'),statusEl=document.getElementById('status');
 const siteMenuButton=document.getElementById('siteMenuButton');
 const siteMenu=document.getElementById('siteMenu');
-let menuCloseTimer=0;
+let menuMotion=null;
+const menuReducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function stopMenuMotion(){
+  if(menuMotion){menuMotion.cancel();menuMotion=null;}
+}
 function openSiteMenu(){
-  clearTimeout(menuCloseTimer);
+  stopMenuMotion();
   siteMenu.hidden=false;
-  siteMenu.classList.remove('cognia-menu-closing');
-  requestAnimationFrame(()=>siteMenu.classList.add('cognia-menu-open'));
+  siteMenu.classList.remove('cognia-menu-open','cognia-menu-closing');
   siteMenuButton.setAttribute('aria-expanded','true');
+  if(!menuReducedMotion&&typeof siteMenu.animate==='function'){
+    menuMotion=siteMenu.animate([
+      {opacity:0,transform:'translate3d(0,-16px,0) scale(.93)'},
+      {opacity:1,transform:'translate3d(0,2px,0) scale(1.012)',offset:.72},
+      {opacity:1,transform:'translate3d(0,0,0) scale(1)'}
+    ],{duration:390,easing:'cubic-bezier(.18,.88,.25,1)',fill:'both'});
+    menuMotion.onfinish=()=>{menuMotion=null;};
+  }
 }
 function closeSiteMenu(){
   if(siteMenu.hidden)return;
-  siteMenu.classList.remove('cognia-menu-open');
-  siteMenu.classList.add('cognia-menu-closing');
+  stopMenuMotion();
   siteMenuButton.setAttribute('aria-expanded','false');
-  clearTimeout(menuCloseTimer);
-  menuCloseTimer=setTimeout(()=>{
+  if(menuReducedMotion||typeof siteMenu.animate!=='function'){
     siteMenu.hidden=true;
-    siteMenu.classList.remove('cognia-menu-closing');
-  },300);
+    return;
+  }
+  menuMotion=siteMenu.animate([
+    {opacity:1,transform:'translate3d(0,0,0) scale(1)'},
+    {opacity:0,transform:'translate3d(0,-11px,0) scale(.95)'}
+  ],{duration:250,easing:'cubic-bezier(.4,0,.8,.2)',fill:'both'});
+  menuMotion.onfinish=()=>{
+    siteMenu.hidden=true;
+    menuMotion=null;
+  };
 }
 siteMenuButton.addEventListener('click',()=>{
   if(siteMenu.hidden)openSiteMenu();else closeSiteMenu();
