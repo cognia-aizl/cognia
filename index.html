@@ -2490,6 +2490,11 @@ html.cognia-newyear-official-active #cognia-newyear-garland{
 <script id="cognia-newyear-garland-script">
 (function(){
   function addLanterns(){
+    const now=Date.now();
+    const testMode=new URLSearchParams(location.search).get('newyear-test')==='1';
+    const officialStart=Date.parse('2027-01-01T00:00:00+08:00');
+    const officialEnd=Date.parse('2027-03-01T00:00:00+08:00');
+    if(!testMode&&!(now>=officialStart&&now<officialEnd))return;
     if(document.getElementById('cognia-newyear-garland'))return;
     const wrap=document.createElement('div');wrap.id='cognia-newyear-garland';wrap.setAttribute('aria-hidden','true');
     const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
