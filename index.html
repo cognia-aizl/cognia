@@ -1178,6 +1178,70 @@ header #account,header #clear{flex:1 1 0!important;min-width:0!important}
   }
 }
 </style>
+
+<style id="cognia-motion-conflict-fix">
+/* Final motion layer: override legacy animations that previously masked these transitions. */
+html body header #siteMenu{
+  opacity:0!important;
+  transform:translate3d(0,-14px,0) scale(.955)!important;
+  transform-origin:top left!important;
+  transition:opacity .24s ease,transform .34s cubic-bezier(.2,.85,.25,1)!important;
+  pointer-events:none!important;
+  will-change:opacity,transform;
+}
+html body header #siteMenu.cognia-menu-open{
+  opacity:1!important;
+  transform:translate3d(0,0,0) scale(1)!important;
+  pointer-events:auto!important;
+}
+html body header #siteMenu.cognia-menu-closing{
+  opacity:0!important;
+  transform:translate3d(0,-10px,0) scale(.97)!important;
+  pointer-events:none!important;
+}
+html body #authPanel.show,
+html body #chatActionsPanel.show{
+  animation:cogniaBackdropIn .28s ease-out both!important;
+}
+html body #authPanel.show .auth-card,
+html body #chatActionsPanel.show .chat-actions-card{
+  opacity:1!important;
+  animation:cogniaDialogIn .48s cubic-bezier(.18,.88,.25,1) both!important;
+  will-change:transform,opacity,filter;
+}
+html body #authPanel.cognia-panel-closing,
+html body #chatActionsPanel.cognia-panel-closing{
+  animation:cogniaBackdropOut .42s ease-in both!important;
+}
+html body #authPanel.cognia-panel-closing .auth-card,
+html body #chatActionsPanel.cognia-panel-closing .chat-actions-card{
+  animation:cogniaDialogOut .42s cubic-bezier(.4,0,.8,.2) both!important;
+}
+@keyframes cogniaBackdropIn{from{opacity:0}to{opacity:1}}
+@keyframes cogniaBackdropOut{from{opacity:1}to{opacity:0}}
+@keyframes cogniaDialogIn{
+  0%{opacity:0;transform:translate3d(0,28px,0) scale(.91);filter:blur(5px)}
+  68%{opacity:1;transform:translate3d(0,-3px,0) scale(1.012);filter:blur(0)}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+}
+@keyframes cogniaDialogOut{
+  0%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+  100%{opacity:0;transform:translate3d(0,14px,0) scale(.965);filter:blur(2px)}
+}
+@media(prefers-reduced-motion:reduce){
+  html body header #siteMenu,
+  html body #authPanel.show,html body #chatActionsPanel.show,
+  html body #authPanel.show .auth-card,
+  html body #chatActionsPanel.show .chat-actions-card,
+  html body #authPanel.cognia-panel-closing,
+  html body #chatActionsPanel.cognia-panel-closing,
+  html body #authPanel.cognia-panel-closing .auth-card,
+  html body #chatActionsPanel.cognia-panel-closing .chat-actions-card{
+    animation:none!important;transition:none!important;transform:none!important;filter:none!important;
+  }
+}
+</style>
+
 </head><body>
 <div class="app">
 <header><button class="site-menu-button" id="siteMenuButton" type="button" aria-label="打开页面菜单" aria-expanded="false"><span></span><span></span><span></span></button><div class="head-actions"><button class="iconbtn" id="account" type="button">登录</button><button class="iconbtn" id="clear" type="button">新对话</button></div><nav class="site-menu" id="siteMenu" aria-label="页面导航" hidden><a href="pages/profile.html"><span>◉</span><span>个人中心</span></a><a href="pages/settings.html"><span>⚙</span><span>设置</span></a><a href="pages/about.html"><span>ⓘ</span><span>关于我们</span></a><a href="pages/history.html"><span>☷</span><span>对话历史</span></a></nav></header>
@@ -1461,19 +1525,24 @@ document.getElementById('creatorVerify').onclick=async()=>{
 };
 document.getElementById('account').onclick=()=>{
   const card=authPanel.querySelector('.auth-card');
-  authPanel.classList.remove('show');
+  authPanel.classList.remove('show','cognia-panel-closing');
   card.classList.remove('kai-login-opening');
-  void card.offsetWidth;
+  void authPanel.offsetWidth;
   authPanel.classList.add('show');
-  card.classList.add('kai-login-opening');
   authNote.textContent='';
 };
 function closeAnimatedPanel(panel){
-  if(!panel||!panel.classList.contains('show'))return;
+  if(!panel||!panel.classList.contains('show')||panel.classList.contains('cognia-panel-closing'))return;
+  const card=panel.querySelector('.auth-card');
+  if(card)card.classList.remove('kai-login-opening');
   panel.classList.add('cognia-panel-closing');
-  setTimeout(()=>{
-    panel.classList.remove('show','cognia-panel-closing');
-  },190);
+  const finish=()=>panel.classList.remove('show','cognia-panel-closing');
+  panel.addEventListener('animationend',function onClose(e){
+    if(e.target!==panel)return;
+    panel.removeEventListener('animationend',onClose);
+    finish();
+  });
+  setTimeout(finish,520);
 }
 document.getElementById('authClose').onclick=()=>closeAnimatedPanel(authPanel);
 authPanel.addEventListener('click',e=>{if(e.target===authPanel)closeAnimatedPanel(authPanel);});
