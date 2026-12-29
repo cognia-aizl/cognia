@@ -1126,6 +1126,58 @@ header #account,header #clear{flex:1 1 0!important;min-width:0!important}
 .message-actions .message-listen.is-speaking{color:#fff;background:#34363c;border-color:#777}
 @keyframes cogniaHatDoubleBounce{0%{opacity:0;transform:translate(8px,-26px) rotate(7deg) scale(.82)}40%{opacity:1;transform:translate(-1px,5px) rotate(31deg) scale(1.1)}57%{transform:translate(0,-7px) rotate(18deg) scale(.98)}72%{transform:translate(0,4px) rotate(29deg) scale(1.04)}85%{transform:translate(0,-3px) rotate(21deg) scale(1)}100%{opacity:1;transform:translate(0,0) rotate(24deg) scale(1)}}
 </style>
+
+<style id="cognia-apple-interaction-motion">
+/* Subtle, spring-like transitions inspired by Apple's motion principles. */
+#siteMenu{
+  transform-origin:top left;
+  opacity:0;
+  transform:translateY(-7px) scale(.965);
+  transition:opacity .18s ease,transform .24s cubic-bezier(.2,.8,.2,1);
+  pointer-events:none;
+}
+#siteMenu[hidden]{display:none!important}
+#siteMenu.cognia-menu-open{
+  opacity:1;transform:translateY(0) scale(1);pointer-events:auto;
+}
+#siteMenu.cognia-menu-closing{
+  opacity:0;transform:translateY(-5px) scale(.97);pointer-events:none;
+}
+#siteMenuButton{transition:transform .22s cubic-bezier(.2,.8,.2,1),background-color .2s ease}
+#siteMenuButton:active,#account:active,#clear:active{transform:scale(.94)}
+#authPanel.show,#chatActionsPanel.show{
+  animation:cogniaPanelFadeIn .2s ease-out both;
+}
+#authPanel .auth-card,#chatActionsPanel .chat-actions-card{
+  transform:translateY(18px) scale(.965);
+  opacity:0;
+}
+#authPanel.show .auth-card,#chatActionsPanel.show .chat-actions-card{
+  animation:cogniaCardSpringIn .42s cubic-bezier(.2,.85,.25,1) both;
+}
+#authPanel.cognia-panel-closing,#chatActionsPanel.cognia-panel-closing{
+  animation:cogniaPanelFadeOut .18s ease-in both!important;
+}
+#authPanel.cognia-panel-closing .auth-card,
+#chatActionsPanel.cognia-panel-closing .chat-actions-card{
+  animation:cogniaCardShrinkOut .18s ease-in both!important;
+}
+@keyframes cogniaPanelFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes cogniaPanelFadeOut{from{opacity:1}to{opacity:0}}
+@keyframes cogniaCardSpringIn{
+  0%{opacity:0;transform:translateY(18px) scale(.965)}
+  72%{opacity:1;transform:translateY(-2px) scale(1.008)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes cogniaCardShrinkOut{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(9px) scale(.975)}}
+@media(prefers-reduced-motion:reduce){
+  #siteMenu,#siteMenuButton,#account,#clear,
+  #authPanel.show,#chatActionsPanel.show,
+  #authPanel .auth-card,#chatActionsPanel .chat-actions-card{
+    transition:none!important;animation:none!important;transform:none!important;
+  }
+}
+</style>
 </head><body>
 <div class="app">
 <header><button class="site-menu-button" id="siteMenuButton" type="button" aria-label="打开页面菜单" aria-expanded="false"><span></span><span></span><span></span></button><div class="head-actions"><button class="iconbtn" id="account" type="button">登录</button><button class="iconbtn" id="clear" type="button">新对话</button></div><nav class="site-menu" id="siteMenu" aria-label="页面导航" hidden><a href="pages/profile.html"><span>◉</span><span>个人中心</span></a><a href="pages/settings.html"><span>⚙</span><span>设置</span></a><a href="pages/about.html"><span>ⓘ</span><span>关于我们</span></a><a href="pages/history.html"><span>☷</span><span>对话历史</span></a></nav></header>
@@ -1146,22 +1198,33 @@ header #account,header #clear{flex:1 1 0!important;min-width:0!important}
 const log=document.getElementById('log'),inp=document.getElementById('inp'),statusEl=document.getElementById('status');
 const siteMenuButton=document.getElementById('siteMenuButton');
 const siteMenu=document.getElementById('siteMenu');
+let menuCloseTimer=0;
+function openSiteMenu(){
+  clearTimeout(menuCloseTimer);
+  siteMenu.hidden=false;
+  siteMenu.classList.remove('cognia-menu-closing');
+  requestAnimationFrame(()=>siteMenu.classList.add('cognia-menu-open'));
+  siteMenuButton.setAttribute('aria-expanded','true');
+}
+function closeSiteMenu(){
+  if(siteMenu.hidden)return;
+  siteMenu.classList.remove('cognia-menu-open');
+  siteMenu.classList.add('cognia-menu-closing');
+  siteMenuButton.setAttribute('aria-expanded','false');
+  clearTimeout(menuCloseTimer);
+  menuCloseTimer=setTimeout(()=>{
+    siteMenu.hidden=true;
+    siteMenu.classList.remove('cognia-menu-closing');
+  },190);
+}
 siteMenuButton.addEventListener('click',()=>{
-  const opening=siteMenu.hidden;
-  siteMenu.hidden=!opening;
-  siteMenuButton.setAttribute('aria-expanded',String(opening));
+  if(siteMenu.hidden)openSiteMenu();else closeSiteMenu();
 });
 document.addEventListener('click',e=>{
-  if(!siteMenu.hidden&&!siteMenu.contains(e.target)&&!siteMenuButton.contains(e.target)){
-    siteMenu.hidden=true;
-    siteMenuButton.setAttribute('aria-expanded','false');
-  }
+  if(!siteMenu.hidden&&!siteMenu.contains(e.target)&&!siteMenuButton.contains(e.target))closeSiteMenu();
 });
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&!siteMenu.hidden){
-    siteMenu.hidden=true;
-    siteMenuButton.setAttribute('aria-expanded','false');
-  }
+  if(e.key==='Escape'&&!siteMenu.hidden)closeSiteMenu();
 });
 
 
@@ -1405,8 +1468,15 @@ document.getElementById('account').onclick=()=>{
   card.classList.add('kai-login-opening');
   authNote.textContent='';
 };
-document.getElementById('authClose').onclick=()=>authPanel.classList.remove('show');
-authPanel.addEventListener('click',e=>{if(e.target===authPanel)authPanel.classList.remove('show');});
+function closeAnimatedPanel(panel){
+  if(!panel||!panel.classList.contains('show'))return;
+  panel.classList.add('cognia-panel-closing');
+  setTimeout(()=>{
+    panel.classList.remove('show','cognia-panel-closing');
+  },190);
+}
+document.getElementById('authClose').onclick=()=>closeAnimatedPanel(authPanel);
+authPanel.addEventListener('click',e=>{if(e.target===authPanel)closeAnimatedPanel(authPanel);});
 document.getElementById('authSend').onclick=async()=>{const email=authEmail.value.trim();if(!email){authNote.textContent='请先输入邮箱地址。';return;}const sendButton=document.getElementById('authSend');sendButton.disabled=true;authNote.textContent='正在发送验证码…';try{const {error}=await supabaseClient.auth.signInWithOtp({email,options:{shouldCreateUser:true}});if(error)throw error;authCodeInput.style.display='block';document.getElementById('authVerify').style.display='';authNote.textContent='验证码已发送。请在这里输入邮件中的数字验证码，不要点击邮件里的登录链接。';}catch(e){authNote.textContent=e.message||'发送失败，请稍后重试。';}finally{sendButton.disabled=false;}};
 document.getElementById('authVerify').onclick=async()=>{const email=authEmail.value.trim();const token=authCodeInput.value.trim();if(!email){authNote.textContent='请先输入邮箱地址。';return;}if(!token){authNote.textContent='请输入邮件中的验证码。';return;}const verifyButton=document.getElementById('authVerify');verifyButton.disabled=true;authNote.textContent='正在验证…';try{const {data,error}=await supabaseClient.auth.verifyOtp({email,token,type:'email'});if(error)throw error;if(data.session?.user){signedInUser=data.session.user;document.getElementById('account').textContent='已登录';authNote.textContent='登录成功！正在加载你的聊天记录…';await loadLatestChat();setTimeout(()=>authPanel.classList.remove('show'),900);}else{authNote.textContent='验证完成，请稍后查看登录状态。';}}catch(e){authNote.textContent=e.message||'验证码无效或已过期，请重新发送。';}finally{verifyButton.disabled=false;}};
 supabaseClient.auth.onAuthStateChange((event,session)=>{if(session?.user){signedInUser=session.user;document.getElementById('account').textContent='已登录';authNote.textContent='登录成功！正在加载你的聊天记录…';loadLatestChat();setTimeout(()=>authPanel.classList.remove('show'),1200);}else if(event==='SIGNED_OUT'){signedInUser=null;creatorToken='';localStorage.removeItem('kaishui_creator_token');document.getElementById('account').textContent='登录';}});supabaseClient.auth.getSession().then(({data})=>{if(data.session?.user){signedInUser=data.session.user;document.getElementById('account').textContent=creatorToken?'创作者':'已登录';loadLatestChat();}else if(creatorToken){creatorToken='';localStorage.removeItem('kaishui_creator_token');}});
@@ -1567,10 +1637,10 @@ function resetChatView(message='新对话已开始'){
   inp.value='';clearAttachment();composer.classList.remove('expanded');inp.style.height='52px';
   statusEl.textContent=message;
 }
-document.getElementById('clear').onclick=()=>{chatActionsNote.textContent='';chatActionsPanel.classList.add('show');};
-document.getElementById('closeChatActions').onclick=()=>chatActionsPanel.classList.remove('show');
-chatActionsPanel.addEventListener('click',e=>{if(e.target===chatActionsPanel)chatActionsPanel.classList.remove('show');});
-document.getElementById('startNewChat').onclick=()=>{resetChatView();chatActionsPanel.classList.remove('show');};
+document.getElementById('clear').onclick=()=>{chatActionsNote.textContent='';chatActionsPanel.classList.remove('cognia-panel-closing');chatActionsPanel.classList.add('show');};
+document.getElementById('closeChatActions').onclick=()=>closeAnimatedPanel(chatActionsPanel);
+chatActionsPanel.addEventListener('click',e=>{if(e.target===chatActionsPanel)closeAnimatedPanel(chatActionsPanel);});
+document.getElementById('startNewChat').onclick=()=>{resetChatView();closeAnimatedPanel(chatActionsPanel);};
 document.getElementById('deleteCurrentChat').onclick=async()=>{
   if(isSending){chatActionsNote.textContent='请等当前回复完成后再删除。';return;}
   if(!signedInUser){chatActionsNote.textContent='请先登录，才能删除已保存的聊天记录。';return;}
@@ -1582,7 +1652,7 @@ document.getElementById('deleteCurrentChat').onclick=async()=>{
       if(error)throw error;
     }
     resetChatView('当前对话记录已删除');
-    chatActionsPanel.classList.remove('show');
+    closeAnimatedPanel(chatActionsPanel);
   }catch(error){chatActionsNote.textContent='删除失败：'+(error.message||'请稍后重试');}
   finally{button.disabled=false;}
 };
@@ -1595,7 +1665,7 @@ document.getElementById('deleteAllChats').onclick=async()=>{
     const {error}=await supabaseClient.from('chat_history').delete().eq('user_id',signedInUser.id);
     if(error)throw error;
     resetChatView('全部聊天记录已删除');
-    chatActionsPanel.classList.remove('show');
+    closeAnimatedPanel(chatActionsPanel);
   }catch(error){chatActionsNote.textContent='删除失败：'+(error.message||'请稍后重试');}
   finally{button.disabled=false;}
 };
