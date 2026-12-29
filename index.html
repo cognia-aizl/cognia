@@ -1183,21 +1183,28 @@ header #account,header #clear{flex:1 1 0!important;min-width:0!important}
 /* Final motion layer: override legacy animations that previously masked these transitions. */
 html body header #siteMenu{
   opacity:0!important;
-  transform:translate3d(0,-14px,0) scale(.955)!important;
   transform-origin:top left!important;
-  transition:opacity .24s ease,transform .34s cubic-bezier(.2,.85,.25,1)!important;
   pointer-events:none!important;
   will-change:opacity,transform;
 }
 html body header #siteMenu.cognia-menu-open{
   opacity:1!important;
-  transform:translate3d(0,0,0) scale(1)!important;
   pointer-events:auto!important;
+  animation:cogniaMenuEnter .38s cubic-bezier(.18,.88,.25,1) both!important;
 }
 html body header #siteMenu.cognia-menu-closing{
   opacity:0!important;
-  transform:translate3d(0,-10px,0) scale(.97)!important;
   pointer-events:none!important;
+  animation:cogniaMenuExit .28s cubic-bezier(.4,0,.8,.2) both!important;
+}
+@keyframes cogniaMenuEnter{
+  0%{opacity:0;transform:translate3d(0,-18px,0) scale(.90)}
+  70%{opacity:1;transform:translate3d(0,2px,0) scale(1.015)}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes cogniaMenuExit{
+  0%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+  100%{opacity:0;transform:translate3d(0,-12px,0) scale(.94)}
 }
 html body #authPanel.show,
 html body #chatActionsPanel.show{
@@ -1279,7 +1286,7 @@ function closeSiteMenu(){
   menuCloseTimer=setTimeout(()=>{
     siteMenu.hidden=true;
     siteMenu.classList.remove('cognia-menu-closing');
-  },190);
+  },300);
 }
 siteMenuButton.addEventListener('click',()=>{
   if(siteMenu.hidden)openSiteMenu();else closeSiteMenu();
