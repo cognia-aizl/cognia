@@ -1407,6 +1407,7 @@ function typeText(el,text,onComplete){
   let i=0;
   let carry=0;
   let lastTime=0;
+  let visibleText='';
   const charsPerSecond=42;
   function step(now){
     if(!el.isConnected)return;
@@ -1417,9 +1418,11 @@ function typeText(el,text,onComplete){
     const count=Math.min(chars.length-i,Math.max(1,Math.floor(carry)));
     if(count>0){
       const chunk=chars.slice(i,i+count).join('');
-      el.textContent+=chunk;
+      visibleText+=chunk;
       i+=count;
       carry-=count;
+      // Re-render the growing answer so Markdown formatting appears as soon as its syntax is complete.
+      renderMarkdown(el,visibleText);
       const lastChar=chars[i-1];
       if(/[。！？!?；;，,、]/.test(lastChar||''))carry=Math.min(carry,0.15);
       const nearBottom=log.scrollHeight-log.scrollTop-log.clientHeight<80;
@@ -1428,7 +1431,7 @@ function typeText(el,text,onComplete){
     if(i<chars.length){
       requestAnimationFrame(step);
     }else{
-      requestAnimationFrame(()=>{ if(el.isConnected){log.scrollTop=log.scrollHeight;renderMarkdown(el,text);
+      requestAnimationFrame(()=>{ if(el.isConnected){log.scrollTop=log.scrollHeight;
           if(typeof onComplete==='function')onComplete();} });
     }
   }
