@@ -1213,6 +1213,29 @@ html body #chatActionsPanel.cognia-panel-closing .chat-actions-card{
 }
 </style>
 
+<style id="cognia-markdown-rendering">
+/* Render AI replies as readable Markdown while keeping the existing chat layout. */
+#log .bubble.ai .bubble-text{white-space:normal!important;overflow-wrap:anywhere;line-height:1.72}
+#log .bubble.ai .bubble-text>*:first-child{margin-top:0}
+#log .bubble.ai .bubble-text>*:last-child{margin-bottom:0}
+#log .bubble.ai .bubble-text p{margin:0 0 .8em}
+#log .bubble.ai .bubble-text h1,
+#log .bubble.ai .bubble-text h2,
+#log .bubble.ai .bubble-text h3,
+#log .bubble.ai .bubble-text h4{margin:1em 0 .48em;line-height:1.35;font-weight:750}
+#log .bubble.ai .bubble-text h1{font-size:1.35em}
+#log .bubble.ai .bubble-text h2{font-size:1.22em}
+#log .bubble.ai .bubble-text h3{font-size:1.1em}
+#log .bubble.ai .bubble-text ul,
+#log .bubble.ai .bubble-text ol{margin:.45em 0 .85em;padding-left:1.5em}
+#log .bubble.ai .bubble-text li{margin:.22em 0;padding-left:.12em}
+#log .bubble.ai .bubble-text blockquote{margin:.8em 0;padding:.15em 0 .15em .85em;border-left:3px solid #b8b8b8;color:#666}
+#log .bubble.ai .bubble-text code{padding:.12em .38em;border-radius:6px;background:rgba(127,127,127,.13);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+#log .bubble.ai .bubble-text pre{max-width:100%;overflow-x:auto;margin:.75em 0;padding:12px 13px;border:1px solid rgba(127,127,127,.2);border-radius:12px;background:rgba(127,127,127,.09);white-space:pre}
+#log .bubble.ai .bubble-text pre code{padding:0;background:transparent;font-size:.86em}
+#log .bubble.ai .bubble-text a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+#log .bubble.ai .bubble-text hr{border:0;border-top:1px solid rgba(127,127,127,.25);margin:1em 0}
+</style>
 </head><body>
 <div class="app">
 <header><button class="site-menu-button" id="siteMenuButton" type="button" aria-label="打开页面菜单" aria-expanded="false"><span></span><span></span><span></span></button><div class="head-actions"><button class="iconbtn" id="account" type="button">登录</button><button class="iconbtn" id="clear" type="button">新对话</button></div><nav class="site-menu" id="siteMenu" aria-label="页面导航" hidden><a href="pages/profile.html"><span>◉</span><span>个人中心</span></a><a href="pages/settings.html"><span>⚙</span><span>设置</span></a><a href="pages/about.html"><span>ⓘ</span><span>关于我们</span></a><a href="pages/history.html"><span>☷</span><span>对话历史</span></a></nav></header>
@@ -1229,6 +1252,8 @@ html body #chatActionsPanel.cognia-panel-closing .chat-actions-card{
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script>
 const log=document.getElementById('log'),inp=document.getElementById('inp'),statusEl=document.getElementById('status');
 const siteMenuButton=document.getElementById('siteMenuButton');
@@ -1330,6 +1355,18 @@ async function regenerateLastAnswer(messageBubble){
   }catch(error){thinking.remove();body.textContent=previous;addMessageActions(messageBubble,previous);statusEl.textContent='重新生成失败：'+(error.message||'请稍后重试');}
   finally{isSending=false;sendBtn.disabled=false;sendBtn.setAttribute('aria-label','发送消息');}
 }
+function renderMarkdown(el,markdown){
+  if(!el)return;
+  const source=String(markdown??'');
+  if(window.marked&&typeof window.marked.parse==='function'&&window.DOMPurify&&typeof window.DOMPurify.sanitize==='function'){
+    try{
+      const html=window.marked.parse(source,{gfm:true,breaks:false});
+      el.innerHTML=window.DOMPurify.sanitize(html);
+      return;
+    }catch(error){console.warn('COGNIA Markdown 渲染失败，已回退为纯文本：',error);}
+  }
+  el.textContent=source;
+}
 function typeText(el,text,onComplete){
   el.textContent='';
   const chars=Array.from(text);
@@ -1357,7 +1394,8 @@ function typeText(el,text,onComplete){
     if(i<chars.length){
       requestAnimationFrame(step);
     }else{
-      requestAnimationFrame(()=>{ if(el.isConnected){log.scrollTop=log.scrollHeight;if(typeof onComplete==='function')onComplete();} });
+      requestAnimationFrame(()=>{ if(el.isConnected){log.scrollTop=log.scrollHeight;renderMarkdown(el,text);
+          if(typeof onComplete==='function')onComplete();} });
     }
   }
   requestAnimationFrame(step);
