@@ -1728,7 +1728,7 @@ function makeKaishuiLogoTransparent(mark,source){
 function getKaishuiHomePrompt(){
   const testMode=new URLSearchParams(location.search).get('newyear-test')==='1';
   const now=Date.now();
-  const officialMode=now>=Date.parse('2026-12-31T11:50:00+08:00')&&now<Date.parse('2027-03-01T00:00:00+08:00');
+  const officialMode=now>=Date.parse('2026-12-31T23:50:00+08:00')&&now<Date.parse('2027-03-01T00:00:00+08:00');
   if(testMode||officialMode)return '新年快乐🎉';
   const prompts=[
     '今天想聊点什么？',
@@ -1762,7 +1762,7 @@ function renderKaishuiHome(){
   }
   const homePrompt=home.querySelector('.kaishui-home-prompt');
   homePrompt.textContent=getKaishuiHomePrompt();
-  homePrompt.classList.toggle('kaishui-newyear-greeting',new URLSearchParams(location.search).get('newyear-test')==='1'||(Date.now()>=Date.parse('2026-12-31T11:50:00+08:00')&&Date.now()<Date.parse('2027-03-01T00:00:00+08:00')));
+  homePrompt.classList.toggle('kaishui-newyear-greeting',new URLSearchParams(location.search).get('newyear-test')==='1'||(Date.now()>=Date.parse('2026-12-31T23:50:00+08:00')&&Date.now()<Date.parse('2027-03-01T00:00:00+08:00')));
 }
 function resetChatView(message='新对话已开始'){
   conversation=[];currentChatId=null;log.replaceChildren();renderKaishuiHome();
@@ -1941,7 +1941,7 @@ inp.style.height='52px';
       const prompt=document.createElement('p');
       prompt.className='kaishui-home-prompt';
       prompt.textContent=getKaishuiHomePrompt();
-      prompt.classList.toggle('kaishui-newyear-greeting',new URLSearchParams(location.search).get('newyear-test')==='1'||(Date.now()>=Date.parse('2026-12-31T11:50:00+08:00')&&Date.now()<Date.parse('2027-03-01T00:00:00+08:00')));
+      prompt.classList.toggle('kaishui-newyear-greeting',new URLSearchParams(location.search).get('newyear-test')==='1'||(Date.now()>=Date.parse('2026-12-31T23:50:00+08:00')&&Date.now()<Date.parse('2027-03-01T00:00:00+08:00')));
       home.append(mark,prompt);
       log.append(home);
     }
@@ -2201,7 +2201,7 @@ if ("serviceWorker" in navigator) {
   const now=Date.now();
   const christmasStart=Date.parse('2026-12-24T00:00:00+08:00');
   const christmasEnd=Date.parse('2026-12-31T00:00:00+08:00');
-  const newYearStart=Date.parse('2026-12-31T11:50:00+08:00');
+  const newYearStart=Date.parse('2026-12-31T23:50:00+08:00');
   const newYearEnd=Date.parse('2027-03-01T00:00:00+08:00');
   document.documentElement.classList.toggle('cognia-christmas-active',now>=christmasStart&&now<christmasEnd);
   document.documentElement.classList.toggle('cognia-newyear-official-active',now>=newYearStart&&now<newYearEnd);
@@ -2694,7 +2694,7 @@ html.cognia-newyear-official-active #cognia-newyear-garland{
   function addLanterns(){
     const now=Date.now();
     const testMode=new URLSearchParams(location.search).get('newyear-test')==='1';
-    const officialStart=Date.parse('2026-12-31T11:50:00+08:00');
+    const officialStart=Date.parse('2026-12-31T23:50:00+08:00');
     const officialEnd=Date.parse('2027-03-01T00:00:00+08:00');
     if(!testMode&&!(now>=officialStart&&now<officialEnd))return;
     if(document.getElementById('cognia-newyear-garland'))return;
