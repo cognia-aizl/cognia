@@ -2092,7 +2092,7 @@ if ("serviceWorker" in navigator) {
 </style>
 <script>
 (function(){
-  const startAt=Date.parse('2026-12-31T11:50:00+08:00');
+  const startAt=0;
   const endAt=Date.parse('2027-03-01T00:00:00+08:00');
   const canvas=document.getElementById('kaishuiNewYearCanvas');
   if(!canvas)return;
@@ -2737,7 +2737,7 @@ html.cognia-christmas-active #kaishui-christmas-lights svg{display:block!importa
 html.cognia-christmas-active .kaishui-christmas-mark-wrap>.kaishui-santa-hat{
   display:block!important;visibility:visible!important;opacity:1!important;
 }
-html:not(.cognia-christmas-active) .kaishui-christmas-mark-wrap>.kaishui-santa-hat{display:none!important}
+html:not(.cognia-christmas-active):not(.cognia-newyear-official-active) .kaishui-christmas-mark-wrap>.kaishui-santa-hat{display:none!important}
 </style>
 <script id="cognia-christmas-refresh-controller">
 (function(){
