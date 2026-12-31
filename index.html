@@ -1942,7 +1942,14 @@ inp.style.height='52px';
       prompt.className='kaishui-home-prompt';
       prompt.textContent=getKaishuiHomePrompt();
       prompt.classList.toggle('kaishui-newyear-greeting',new URLSearchParams(location.search).get('newyear-test')==='1'||(Date.now()>=Date.parse('2026-12-31T23:50:00+08:00')&&Date.now()<Date.parse('2027-03-01T00:00:00+08:00')));
-      home.append(mark,prompt);
+      const markWrap=document.createElement('div');
+      markWrap.className='kaishui-christmas-mark-wrap';
+      markWrap.append(mark);
+      const hat=document.createElement('span');
+      hat.className='kaishui-santa-hat';
+      hat.setAttribute('aria-hidden','true');
+      markWrap.append(hat);
+      home.append(markWrap,prompt);
       log.append(home);
     }
     const visibleHome=log.querySelector('.kaishui-home');
@@ -2092,7 +2099,7 @@ if ("serviceWorker" in navigator) {
 </style>
 <script>
 (function(){
-  const startAt=0;
+  const startAt=Date.parse('2026-12-31T23:50:00+08:00');
   const endAt=Date.parse('2027-03-01T00:00:00+08:00');
   const canvas=document.getElementById('kaishuiNewYearCanvas');
   if(!canvas)return;
@@ -2547,8 +2554,6 @@ html[data-kaishui-theme="dark"] #featureTheme{background:#292929!important;color
 #account,#messageCenterButton,#voice,#clear{background:#f1f2f4!important;color:#111216!important;-webkit-text-fill-color:#111216!important;border-color:#d8dbe0!important}
 #account{border:1px solid #f1f2f4!important;font-weight:700!important}
 .foot{color:#92969e!important;letter-spacing:1.4px!important}
-#kaishuiNewYearCanvas{display:none!important}
-
 /* Exact user-approved COGNIA artwork: preserve the source image without filters or cropping. */
 .brand .logo,#log .kaishui-home-mark,.welcome-mark{object-fit:contain!important;object-position:center!important;filter:none!important;-webkit-filter:none!important;mix-blend-mode:normal!important;background:#000!important;border-radius:0!important;}
 
